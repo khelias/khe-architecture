@@ -1,6 +1,6 @@
 # ADR-035: The family covers the application shell, a design check enforces it, and named rooms keep their own look
 
-- **Status:** Accepted (2026-11-27)
+- **Status:** Accepted (2026-11-29)
 - **Supersedes:** [ADR-021](021-family-shell-and-design-check.md), [ADR-025](025-the-house-dashboard-keeps-its-own-look.md), [ADR-028](028-the-stories-room-keeps-its-own-look.md), [ADR-030](030-the-portfolio-frame-and-the-product-view.md), [ADR-032](032-unejanku-owns-its-header-and-footer.md)
 - **Related:** [ADR-014](014-shared-ui-packages.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
@@ -20,8 +20,8 @@ Unejänku's children's build, a product opened directly, a side business.
    notifications, menus and lists around its content. Each room has one
    accent, in the mark's `.ee` and as its rooms-list dot. Play areas,
    canvases, maps and the house drawing keep their own look within the
-   check's ratchet (point 8); state colour is meaning, not an accent.
-   Points 9 to 14 name the exceptions.
+   check's ratchet (point 8); state colour is meaning, not an accent. Points
+   9 to 15 name the exceptions.
 2. **Every room has a light and a dark theme following the system
    setting.** A room may commit its content to one theme, which its header
    then takes, marked on `<html data-theme>`, and may offer an override.
@@ -38,8 +38,7 @@ Unejänku's children's build, a product opened directly, a side business.
    after a slash) as a button that opens every room with its dot and note,
    on a product page in its frame view only (points 11 and 12).
 7. **The room list lives in [`khe-ui`](https://github.com/khelias/khe-ui)
-   and is presentation** under ADR-014 point 2, as the theme is (ADR-014
-   point 6): navigation chrome, not app state.
+   and is presentation** (ADR-014 points 2 and 6): chrome, not app state.
 8. **`@khelias/ui` carries a design check of presentation rules,**
    presentation under ADR-014 point 2. Every web app lints with it against
    a committed baseline that only shrinks; a line may opt out with a reason
@@ -67,12 +66,14 @@ Unejänku's children's build, a product opened directly, a side business.
 13. **In the study and adventure rooms everything below the header is
     content and keeps its own look,** set in each repo's design docs.
 14. **khe-makett's side business is not a room:** no header, own look, no check.
+15. **The trips room's trip page draws its own look** (khe-trips ADR-015):
+    type, header and nav outside points 1 and 6, a colour per trip; the check
+    runs, with reasoned opt-outs. The atlas home and editor keep point 1.
 
 ## Alternatives considered
 
 - **A stricter `DESIGN.md`, a gate script or Stylelint:** agents skip
-  documents, no CI runs a gate script, Stylelint adds dependencies and has no
-  rule for emoji or dashes.
+  documents, no CI runs a script, Stylelint adds dependencies, lacks emoji rules.
 - **Fix every room at once:** the ratchet stops them getting worse instead.
 - **Always hide the header on products, or a parameter on frame links:** a
   visitor loses the way between rooms, or a copied link opens the frame.
@@ -81,10 +82,9 @@ Unejänku's children's build, a product opened directly, a side business.
 
 - A new room, accent or check rule is a `khe-ui` release plus each app's
   bump, which may raise a baseline; it does not reach Unejänku's family build.
-- The check reads source, not rendering, so a centred hero stays for review,
-  as does `khe-home-assistant`, which has no npm project.
-- Excepted rooms can drift from the family and honour reduced transparency
-  and motion. Without a referrer a browser gets the product view, without
-  the Popover API the mark and no menu.
+- The check reads source, not rendering: a centred hero stays for review, as
+  does `khe-home-assistant`, with no npm project.
+- Excepted rooms can drift and honour reduced transparency and motion. With
+  no referrer a browser gets the product view; with no Popover API, no menu.
 - Revisit when a room needs its own menu links, the rooms outgrow a list, or
   two rooms need the same state colours (then shared tokens).
