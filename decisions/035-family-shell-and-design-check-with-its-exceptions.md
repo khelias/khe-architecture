@@ -84,7 +84,7 @@ Unejänku's children's build, a product opened directly, a side business.
   bump, which may raise a baseline; it does not reach Unejänku's family build.
 - The check reads source, not rendering: a centred hero stays for review, as
   does `khe-home-assistant`, with no npm project.
-- Excepted rooms can drift and honour reduced transparency and motion. With
-  no referrer a browser gets the product view; with no Popover API, no menu.
+- Excepted rooms can drift from the family and honour reduced motion and
+  transparency. No referrer: the product view; no Popover API: the mark alone.
 - Revisit when a room needs its own menu links, the rooms outgrow a list, or
   two rooms need the same state colours (then shared tokens).
