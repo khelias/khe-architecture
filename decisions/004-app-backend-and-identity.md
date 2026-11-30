@@ -1,6 +1,6 @@
 # ADR-004: App backend and identity for the estate
 
-- **Status:** Accepted (2026-11-25)
+- **Status:** Accepted (2026-11-30)
 - **Related:** [ADR-008](008-container-images.md), [ADR-010](010-one-host-docker-compose.md) (its edge exception, point 7), [ADR-022](022-home-route-for-access-only-apps.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (points 2, 5 and 6 do not apply to its stories), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (extends point 3: a child's paired device)
 
 ## Context
@@ -60,8 +60,11 @@ trips, a thin sync layer beside a TypeScript game engine for study.
    container platform of [ADR-008](008-container-images.md), the JWT
    contract of point 3, and OpenAPI as the API contract. The sales site in
    ADR-010's exception runs as a Cloudflare Worker, not on the container
-   platform, and keeps no database of its own; point 6 applies to it when
-   it deploys.
+   platform. It keeps one database, Cloudflare D1 in the EU, for the gift
+   cards it sells: a code must be redeemed exactly once, on a public site
+   that stays off the homelab. Point 6 applies, with the app repo's own
+   restore script (the homelab's covers Postgres): one passing run on the
+   live database comes before the first real card.
 
 ## Alternatives considered
 
