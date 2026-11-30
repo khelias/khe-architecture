@@ -1,6 +1,6 @@
 # ADR-052: The 3D house engine has a repo of its own, and its consumers vendor a pinned copy
 
-- **Status:** Accepted (2026-11-26)
+- **Status:** Accepted (2026-11-30)
 - **Related:** [ADR-001](001-repo-per-product.md) (one repo per product), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-014](014-shared-ui-packages.md) (shared packages are presentation), [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md) (a public part with neutral defaults, a consumer's checkout)
 
 ## Context
@@ -22,9 +22,13 @@ ran on every change to the dashboard.
 
 1. **The engine has a public repo of its own,
    [khe-house3d](https://github.com/khelias/khe-house3d).** It holds the
-   engine, the model format and its validator, the viewer build with its
-   privacy scan, the placement and surroundings tools, and the engine's
-   tests. This supersedes khe-home-assistant ADR-001 point 5.
+   engine, the model format and its validator, shared parametric house
+   geometry helpers (roof planes and four-direction shed slopes) used by both
+   the viewer and 3D-print consumers, the viewer build with its privacy scan,
+   the placement and surroundings tools, and the engine's tests (amended
+   2026-11-30). Print manufacturing rules, tolerances, bed packing and product
+   branding stay in the consumer. This supersedes khe-home-assistant ADR-001
+   point 5.
 2. **The made-up houses live with it.** The engine's tests and baselines
    run on the test houses. The khe.ee/ha demo shows a made-up demo house of
    its own, drawn to look good rather than to test the engine, with the main
