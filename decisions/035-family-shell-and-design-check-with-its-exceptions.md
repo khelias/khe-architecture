@@ -1,6 +1,6 @@
 # ADR-035: The family covers the application shell, a design check enforces it, and named rooms keep their own look
 
-- **Status:** Accepted (2026-11-29)
+- **Status:** Accepted (2026-12-02)
 - **Supersedes:** [ADR-021](021-family-shell-and-design-check.md), [ADR-025](025-the-house-dashboard-keeps-its-own-look.md), [ADR-028](028-the-stories-room-keeps-its-own-look.md), [ADR-030](030-the-portfolio-frame-and-the-product-view.md), [ADR-032](032-unejanku-owns-its-header-and-footer.md)
 - **Related:** [ADR-014](014-shared-ui-packages.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
@@ -20,8 +20,7 @@ Unejänku's children's build, a product opened directly, a side business.
    notifications, menus and lists around its content. Each room has one
    accent, in the mark's `.ee` and as its rooms-list dot. Play areas,
    canvases, maps and the house drawing keep their own look within the
-   check's ratchet (point 8); state colour is meaning, not an accent. Points
-   9 to 15 name the exceptions.
+   check's ratchet (point 8); state colour is meaning, not an accent.
 2. **Every room has a light and a dark theme following the system
    setting.** A room may commit its content to one theme, which its header
    then takes, marked on `<html data-theme>`, and may offer an override.
@@ -69,6 +68,7 @@ Unejänku's children's build, a product opened directly, a side business.
 15. **The trips room's trip page draws its own look** (khe-trips ADR-015):
     type, header and nav outside points 1 and 6, a colour per trip; the check
     runs, with reasoned opt-outs. The atlas home and editor keep point 1.
+16. **swipe.khe.ee is a tool:** no header, family values, the check (khe-albums ADR-002).
 
 ## Alternatives considered
 
