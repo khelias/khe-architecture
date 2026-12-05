@@ -43,8 +43,8 @@
    push of another session's commits, a workflow change, a release that
    cannot be undone, secrets, destructive commands) are in the
    [workspace `AGENTS.md`](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md),
-   the gate's push refusals, the envelope this decision relies on, under
-   its [Workspace hooks](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md#workspace-hooks).
+   the gate's push refusals, the envelope this decision relies on, in its
+   [commit gate rules](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md).
    On the homelab VM the agent is a user without sudo or the docker group
    whose key runs only the fixed commands of a root-owned [dispatcher](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md)
    a person installs (amended 2026-12-05). The way back is a revert commit
