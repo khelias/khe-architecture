@@ -1,6 +1,6 @@
 # ADR-027: Attended agent sessions with Home Assistant control, unattended jobs on GitHub-hosted Actions
 
-- **Status:** Accepted (2026-11-27)
+- **Status:** Accepted (2026-12-05)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a content writer under points 4-6)
 
 ## Context
@@ -18,8 +18,7 @@ inside the VM holds against a session that was talked into misusing it.
 
 The VM's sandbox, hosts, keys and servers are in khe-homelab's
 [agent-vm runbook](https://github.com/khelias/khe-homelab/blob/main/infrastructure/agent-vm.md),
-the jobs' tokens in its
-[SECURITY.md](https://github.com/khelias/khe-homelab/blob/main/SECURITY.md#automated-writers).
+the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blob/main/SECURITY.md#automated-writers).
 
 1. **Two tiers, split by whether a person is in the session.** The attended
    tier is any session we start and steer, on `agent-vm` or our laptop, and
@@ -34,11 +33,12 @@ the jobs' tokens in its
 3. **The attended tier's Bash on `agent-vm` runs in Claude Code's sandbox
    in strict mode,** with no unsandboxed retry, outbound traffic only to a
    fixed list and the keys out of its reach. A few commands written alone
-   run outside it, and each asks. MCP servers run outside it too, so the
-   VM's are a root-owned list, each running a root-owned copy no session
-   can change until we rerun the setup and accept its diff; a new device
-   gets such a server. A blocked command is fixed in the VM's template,
-   never by a session.
+   run outside it, and each asks, but one root-owned client, whose far end
+   runs only fixed commands, runs without asking (amended 2026-12-05). MCP
+   servers run outside it too, so the VM's are a root-owned list, each
+   running a root-owned copy no session can change until we rerun the
+   setup and accept its diff; a new device gets such a server. A blocked
+   command is fixed in the VM's template, never by a session.
 4. **An unattended job never holds a write token while a model runs.** Each
    job is two: one runs Claude with a token that can only read and a fixed
    tool list, and hands its output on as an artifact; a second, with no

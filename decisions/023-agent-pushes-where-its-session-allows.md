@@ -1,6 +1,6 @@
 # ADR-023: The agent pushes and merges its own work where its session allows
 
-- **Status:** Accepted (2026-11-26)
+- **Status:** Accepted (2026-12-05)
 - **Supersedes:** [ADR-020](020-agent-work-through-pull-requests.md)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-014](014-shared-ui-packages.md), [ADR-027](027-attended-and-unattended-agent-tiers.md)
 
@@ -42,17 +42,15 @@
    commit to `main` and push. The routes and what stays with a person (a
    push of another session's commits, a workflow change, a release that
    cannot be undone, secrets, destructive commands) are in the
-   [workspace `AGENTS.md`](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md);
-   the gate's push refusals, the envelope this decision relies on, are in
-   its [`AGENTS.md`](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md#workspace-hooks).
-   On the homelab VM the agent runs read-only diagnosis and the procedures
-   in khe-homelab's
-   [runbook](https://github.com/khelias/khe-homelab/blob/main/docs/runbook.md);
-   host changes still go through git. The way back is a revert commit
-   pushed the same way. On the laptop the agent may be Claude Code or
-   Antigravity, each committing and pushing only through the workspace
-   gate; a harness that cannot load the gate does not commit or push in
-   the estate. On the homelab's agent VM it stays Claude Code (ADR-027).
+   [workspace `AGENTS.md`](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md),
+   the gate's push refusals, the envelope this decision relies on, under
+   its [Workspace hooks](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md#workspace-hooks).
+   On the homelab VM the agent is a user without sudo or the docker group
+   whose key runs only the fixed commands of a root-owned [dispatcher](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md)
+   a person installs (amended 2026-12-05). The way back is a revert commit
+   pushed the same way. The agent is Claude Code or, on the laptop, also
+   Antigravity, each pushing only through the workspace gate; a harness
+   that cannot load it does not commit or push (ADR-027).
 4. **Private repos stay without branch rules.** What protects them is access
    (one collaborator) and backup. GitHub Pro is not bought for this.
 5. **Every repo with a self-hosted runner requires approval of fork PR runs
@@ -80,6 +78,8 @@ Under ADR-007 the agent Acts where its session may push, else Proposes.
   personal data at all.
 - A pull request can edit its own workflow to weaken the required job,
   which is why a workflow diff stays with a person.
+- Root work on the homelab VM goes through a deploy, a pre-written workflow
+  or a person; a deploy still runs with the docker group, in git and logged.
 - The gate matches the command line: a push inside a script or an alias is
   not seen; branch rules (point 1) still stop a force push. CI's rules lag
   the local ones until a repo moves its pin of the scan.
