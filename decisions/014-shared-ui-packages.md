@@ -1,8 +1,8 @@
 # ADR-014: App repos move their stacks independently and may share versioned UI packages
 
-- **Status:** Accepted (2026-11-21)
+- **Status:** Accepted (2026-12-06)
 - **Supersedes:** [ADR-002](002-independent-stacks.md), [ADR-017](017-shared-theme-toggle-and-footer.md)
-- **Related:** [ADR-001](001-repo-per-product.md), [ADR-003](003-adventure-proxy-stays-adventure-only.md), [ADR-008](008-container-images.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (the worker stays out of the shared package)
+- **Related:** [ADR-001](001-repo-per-product.md), [ADR-003](003-adventure-proxy-stays-adventure-only.md), [ADR-008](008-container-images.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (the worker stays out of the shared package), [ADR-053](053-the-3d-house-engine-is-published-as-an-npm-package.md) (the 3D house engine package)
 
 ## Context
 
@@ -29,7 +29,8 @@ kind, so it has to be placed on one side of the presentation line.
 2. **A shared UI package is allowed** when it lives in its own repo, is
    published with semver, and each app pins it and merges its own bump:
    Renovate never automerges it in an app. It holds presentation only: no
-   app state, no runtime or business library.
+   app state, no runtime or business library, except the 3D house engine
+   under [ADR-053](053-the-3d-house-engine-is-published-as-an-npm-package.md).
    [ADR-003](003-adventure-proxy-stays-adventure-only.md) on the adventure
    proxy is unaffected.
 3. **The shared site header lives in
