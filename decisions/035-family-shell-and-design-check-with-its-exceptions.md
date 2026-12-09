@@ -1,6 +1,6 @@
 # ADR-035: The family covers the application shell, a design check enforces it, and named rooms keep their own look
 
-- **Status:** Accepted (2026-12-02)
+- **Status:** Accepted (2026-12-09)
 - **Supersedes:** [ADR-021](021-family-shell-and-design-check.md), [ADR-025](025-the-house-dashboard-keeps-its-own-look.md), [ADR-028](028-the-stories-room-keeps-its-own-look.md), [ADR-030](030-the-portfolio-frame-and-the-product-view.md), [ADR-032](032-unejanku-owns-its-header-and-footer.md)
 - **Related:** [ADR-014](014-shared-ui-packages.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
@@ -65,9 +65,9 @@ Unejänku's children's build, a product opened directly, a side business.
 13. **In the study and adventure rooms everything below the header is
     content and keeps its own look,** set in each repo's design docs.
 14. **khe-makett's side business is not a room:** no header, own look, no check.
-15. **The trips room's trip page draws its own look** (khe-trips ADR-015):
-    type, header and nav outside points 1 and 6, a colour per trip; the check
-    runs, with reasoned opt-outs. The atlas home and editor keep point 1.
+15. **The trips room's atlas draws its own look** (khe-trips ADR-015, ADR-016):
+    type, header and nav outside points 1 and 6 on every page, a colour per
+    trip, the check with reasoned opt-outs; share sites and demo keep point 11.
 16. **swipe.khe.ee is a tool:** no header, family values, the check (khe-albums ADR-002).
 
 ## Alternatives considered
