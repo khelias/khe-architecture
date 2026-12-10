@@ -27,8 +27,9 @@ public code, private content, the content repo owning the deploy.
 ## Decision
 
 1. **Two homes.** The code lives in a new public `khe-trips` whose history
-   starts clean: no commit in it has ever held family data. It carries
-   invented demo trips as fixtures and runs CI on GitHub-hosted runners.
+   starts clean: no commit in it has ever held family data. It carries the
+   public demo's invented trips as fixtures and runs CI on GitHub-hosted
+   runners.
    The family's trips, their photos, the planning criteria, the app's
    secrets and the deploy live in a private `khe-trips-data`. The old
    repo's history is archived privately, not deleted.
@@ -36,10 +37,11 @@ public code, private content, the content repo owning the deploy.
    dates appear in it, in its docs or in an estate ADR, since a public date
    says when the house is empty.
 3. **The data repo owns the deploy.** It checks out the code at a pinned
-   commit, builds the static sites (the atlas while it is static, the share
-   sites and the demo) from its own data, and deploys them. This deviates
-   from ADR-001 as ADR-031 does: the family's data never enters the public
-   repo or its CI.
+   commit, builds the atlas (while it is static) and the share sites from
+   its own data and the demo from the code's invented trips, checks the
+   demo against that data for leaks, and deploys. This deviates from
+   ADR-001 as ADR-031 does: the family's data never enters the public repo
+   or its CI.
 4. **The pinned commit and the image come from the same code.** The backend
    image is built by the public repo's CI and pinned by digest in
    khe-homelab (ADR-008). The data repo's deploy refuses to run when its
@@ -51,16 +53,15 @@ public code, private content, the content repo owning the deploy.
    a person accepts it in the app after reading its diff. That is
    [ADR-004](004-app-backend-and-identity.md) point 5: automated sources
    write proposals, never trips.
-6. **The database exports back to the data repo.** The share sites and the
-   demo are built from that export with the leak checks they run today.
-   Publishing is an owner's action, so a friend's edit never goes public by
+6. **The database exports back to the data repo.** The share sites are
+   built from that export with the leak checks they run today, and the
+   demo is checked against it. Publishing is an owner's action, so a friend's edit never goes public by
    itself, and an export that holds fewer shared trips than the last good
    one is refused rather than emptying the share sites.
 
-For the public demo, a decision of khe-trips' own, this means the data repo
-builds it from the export with the public code. The atlas stays behind
-Access, and planning data and upcoming trips never leave the data repo and
-the database.
+The public demo is invented trips, a decision of khe-trips' own. The atlas
+stays behind Access, and the family's planning data and upcoming trips
+never leave the data repo and the database.
 
 ## Alternatives considered
 
