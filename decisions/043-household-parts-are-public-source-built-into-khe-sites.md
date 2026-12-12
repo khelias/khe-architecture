@@ -27,10 +27,13 @@ sources are private.
    [khe-workshop](https://github.com/khelias/khe-workshop).** It holds each
    part's source, its checks, the tools that build its page data and the
    room's code.
-2. **Family data stays in the private working layer.** That is the family's
-   stamp text, the slicer projects, the printer's profile and the exact files
-   that were printed. A public part carries neutral defaults, and the family's
-   values are parameters applied from outside the repo.
+2. **Family data stays in the private working layer, the private repo
+   [khe-workshop-data](https://github.com/khelias/khe-workshop-data).** That is
+   the family's stamp text, the slicer projects, the printer's profile, the
+   exact files that were printed, every project that is not public and the
+   printer's job history, which is the record of what was printed. A public
+   part carries neutral defaults, and the family's values are parameters
+   applied from outside the repo (amended 2026-12-12).
 3. **The list of terms that must not appear publicly is private too.** The
    public check searches every file for those terms when the private list is
    beside the checkout, and a history search runs before a push. The list is
@@ -40,6 +43,14 @@ sources are private.
    standard-library Python builder, so the homelab runner installs nothing new.
 5. **khe-workshop does not deploy anything itself.** It has no runner, no
    secrets and no container image.
+6. **khe-workshop-data builds and deploys a private room** at
+   `workshop.khe.ee` from a pinned khe-workshop commit, behind Cloudflare
+   Access with a home route ([ADR-022](022-home-route-for-access-only-apps.md)).
+   It deviates from [ADR-001](001-repo-per-product.md) as the
+   stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md))
+   and trips ([ADR-047](047-trips-public-code-private-data.md)) data repos do:
+   the private repo owns the private build, khe-sites still builds the public
+   room (amended 2026-12-12).
 
 ## Alternatives considered
 
