@@ -1,6 +1,6 @@
 # ADR-053: The 3D house engine is published as an npm package
 
-- **Status:** Accepted (2026-12-10)
+- **Status:** Accepted (2026-12-13)
 - **Supersedes:** [ADR-052](052-the-3d-house-engine-has-a-repo-of-its-own.md)
 - **Related:** [ADR-001](001-repo-per-product.md) (one repo per product), [ADR-007](007-automated-writers.md) (the bump workflows), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-014](014-shared-ui-packages.md) (versioned packages, pinned per app), [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md) (a public part with neutral defaults)
 
@@ -49,10 +49,7 @@ with less machinery than a copy script and a hash list.
    validation, the viewer build, the privacy scan and roof-geometry
    queries, so a consumer that is not JavaScript reads the same geometry
    instead of a copy of it. khe-home-assistant builds its card into one
-   static bundle that Home Assistant serves as before. A consumer that has
-   not yet moved to the rebuilt engine keeps its pinned vendored copy and
-   its proposal-only bump workflow under ADR-007; both retire when that
-   consumer moves.
+   static bundle that Home Assistant serves as before.
 4. **khe-house3d deploys nothing.** Its CI runs the check and, on a release
    tag, publishes the package, on GitHub-hosted runners only: no homelab
    runner, no stored token and no deployed service.
@@ -78,7 +75,7 @@ with less machinery than a copy script and a hash list.
   undoes it, as with a copy.
 - Each consumer gains an npm build: the Home Assistant card is bundled, and
   khe-makett's Python calls the command-line interface through Node.
-- Until the last consumer moves, both ways exist side by side. Each
-  consumer's hash list and bump workflow leave with its copy, and the
-  engine's copy script with the last copy.
+- No consumer carries a copy: khe-makett, the last to move, took the
+  package on 2026-12-13, and the copies' hash lists, their bump workflows
+  and the engine's copy script are gone.
 - ADR-014's presentation-only rule has one named exception, this package.
