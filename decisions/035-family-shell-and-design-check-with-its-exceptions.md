@@ -1,6 +1,6 @@
 # ADR-035: The family covers the application shell, a design check enforces it, and named rooms keep their own look
 
-- **Status:** Accepted (2026-12-09)
+- **Status:** Accepted (2026-12-13)
 - **Supersedes:** [ADR-021](021-family-shell-and-design-check.md), [ADR-025](025-the-house-dashboard-keeps-its-own-look.md), [ADR-028](028-the-stories-room-keeps-its-own-look.md), [ADR-030](030-the-portfolio-frame-and-the-product-view.md), [ADR-032](032-unejanku-owns-its-header-and-footer.md)
 - **Related:** [ADR-014](014-shared-ui-packages.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
@@ -14,12 +14,12 @@ Unejänku's children's build, a product opened directly, a side business.
 
 ## Decision
 
-1. **The shared chrome, the khe.ee pages (the games hub and the house
-   demo's frame included) and every room's shell use the family values and
-   rules:** a room's ground, type, surfaces, controls, dialogs,
-   notifications, menus and lists around its content. Each room has one
-   accent, in the mark's `.ee` and as its rooms-list dot. Play areas,
-   canvases, maps and the house drawing keep their own look within the
+1. **The shared chrome, the khe.ee pages (the games hub and the house demo's
+   frame included) and every room's shell use the family values and rules:** a
+   room's ground, type, surfaces, controls, dialogs, notifications, menus and
+   lists around its content. Each room has one accent, in the mark's `.ee` and
+   as its rooms-list dot; the mark's block is Home red in every room. Play
+   areas, canvases, maps and the house drawing keep their own look within the
    check's ratchet (point 8); state colour is meaning, not an accent.
 2. **Every room has a light and a dark theme following the system
    setting.** A room may commit its content to one theme, which its header
