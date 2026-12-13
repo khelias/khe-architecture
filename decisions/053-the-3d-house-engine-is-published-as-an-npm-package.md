@@ -75,7 +75,6 @@ with less machinery than a copy script and a hash list.
   undoes it, as with a copy.
 - Each consumer gains an npm build: the Home Assistant card is bundled, and
   khe-makett's Python calls the command-line interface through Node.
-- No consumer carries a copy: khe-makett, the last to move, took the
-  package on 2026-12-13, and the copies' hash lists, their bump workflows
-  and the engine's copy script are gone.
+- No consumer carries a copy of the engine, so there is no copy script,
+  hash list or engine bump workflow.
 - ADR-014's presentation-only rule has one named exception, this package.
