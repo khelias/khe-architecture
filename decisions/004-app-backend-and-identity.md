@@ -1,7 +1,7 @@
 # ADR-004: App backend and identity for the estate
 
-- **Status:** Accepted (2026-12-13)
-- **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-010](010-one-host-docker-compose.md) (its edge exception, point 7), [ADR-022](022-home-route-for-access-only-apps.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (points 2, 5 and 6 do not apply to its stories), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (extends point 3: a child's paired device)
+- **Status:** Accepted (2026-12-16)
+- **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-010](010-one-host-docker-compose.md) (its edge exception, point 7), [ADR-022](022-home-route-for-access-only-apps.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (points 2, 5 and 6 do not apply to its stories), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (extends point 3: a child's paired device), [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (points 1 and 8)
 
 ## Context
 
@@ -22,11 +22,10 @@ beside a TypeScript game engine for study.
 
 ## Decision
 
-1. **`khe-trips` builds the first backend, `khe-study` reuses it as a
-   pattern.** Trips has the real multi-user need (per-trip roles,
-   concurrent edits, invitations); study's Phase 2 is single-learner sync
-   with last-write-wins. The harder case sets the pattern. On hold since
-   2026-12-13, while the family tries a ready-made planner (point 8).
+1. **`khe-study`'s sync is the first backend the estate builds, its
+   own.** `khe-trips` builds no edit backend: its trips are edited in TREK,
+   which has the multi-user need
+   ([ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md)).
 2. **Postgres, one container per app,** on the homelab, added to the backup
    job in the same change that adds the database. Schema changes go
    through versioned migrations checked into the app repo.
@@ -40,8 +39,7 @@ beside a TypeScript game engine for study.
    4). After the RAM upgrade the issuer can be Authentik over OIDC, and the
    swap is configuration, not code.
 4. **Authorization is the app's job.** Who may see or change what is data
-   in the app's own database (for trips: membership per trip with owner,
-   editor and viewer roles). The edge answers "who is this", never "may
+   in the app's own database. The edge answers "who is this", never "may
    they do this".
 5. **One write path per app.** Every change, from any source (a person, an
    importer, an AI assistant), goes through the same API and lands in a
@@ -68,8 +66,8 @@ beside a TypeScript game engine for study.
    homelab's backup, restore and monitoring rules. An attended agent may write to it
    with a key of named scopes that cannot delete a trip; the fallback
    ADR-007 asks for is the nightly copy and a read-back saved before each
-   batch. The first is a
-   [trip planner on trial](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md#trip-planner---trek-on-trial).
+   batch. The first is TREK, which holds the family's trips
+   ([service choices](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md#trip-planner---trek)).
 
 ## Alternatives considered
 
@@ -83,8 +81,7 @@ beside a TypeScript game engine for study.
 
 ## Consequences
 
-- The `khe-trips` scope changes from "no accounts" to invite-only
-  accounts. Open sign-up and a public hosted service stay out of scope.
-- Friends' names and emails live on the homelab: hence point 6's restore test.
+- `khe-trips` has no accounts of its own; who may edit a trip is TREK's to
+  say.
 - Two languages mean two dependency trees and two CVE streams to keep
   current; revisit point 7 if that costs more than the fit is worth.

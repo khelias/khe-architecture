@@ -1,16 +1,16 @@
 # ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab
 
-- **Status:** Accepted (2026-11-21)
-- **Related:** [ADR-004](004-app-backend-and-identity.md), [ADR-007](007-automated-writers.md), [ADR-010](010-one-host-docker-compose.md), [ADR-023](023-agent-pushes-where-its-session-allows.md)
+- **Status:** Accepted (2026-12-16)
+- **Related:** [ADR-004](004-app-backend-and-identity.md), [ADR-007](007-automated-writers.md), [ADR-010](010-one-host-docker-compose.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (point 17)
 
 ## Context
 
 The estate's first images, the adventure game's AI proxy and frontend,
 were built on the homelab VM and tagged `latest`: no registry, version,
-rollback, SBOM or scan, and the frontend's configuration was baked in. A
-rebuild on an empty VM could not start the game. More app backends were
-coming, in more than one language ([ADR-004](004-app-backend-and-identity.md)),
-to run on Compose in `khe-homelab` ([ADR-010](010-one-host-docker-compose.md)).
+rollback, SBOM or scan, and baked-in frontend configuration, so a rebuild on
+an empty VM could not start the game. More backends were coming
+([ADR-004](004-app-backend-and-identity.md)), to run on Compose in
+`khe-homelab` ([ADR-010](010-one-host-docker-compose.md)).
 
 ## Decision
 
@@ -48,11 +48,10 @@ are in khe-homelab's
     on `khe-homelab` only, with write access to contents and pull requests
     and nothing else, its key usable only from `main`. One App per repo
     means a compromised repo cannot re-pin another app.
-11. **Two checks in homelab's required validation make an App PR safe to
-    automerge,** both run from the base branch so a PR cannot weaken them:
-    the App may change nothing but its own image digests, and every pinned
-    estate digest must be attested as built by its own repo's CI on `main`
-    on a GitHub-hosted runner.
+11. **Two checks in homelab's required validation, run from the base branch,
+    make an App PR safe to automerge:** the App may change nothing but its own
+    image digests, and every pinned estate digest must be attested as built by
+    its own repo's CI on `main` on a GitHub-hosted runner.
 12. **Accepted residual risk.** The App can merge, or fast-forward `main`
     to, a green commit someone else wrote, so a held-back update could go
     live early, though nothing unvalidated; a required pull request on
@@ -68,22 +67,24 @@ are in khe-homelab's
     built from one commit, published before any `main` tag moves, pinned in
     one commit, and refused by the attestation check if they are not.
 
+17. **One exception: the trips reader**
+    ([ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md)). A
+    private repo's package can be neither public nor attested, so it runs on a
+    stock image pinned by digest, its one bundled file written to the VM by the
+    app's deploy. Points 1 to 5, 9 to 11 and 16 do not apply to it.
+
 ## Alternatives considered
 
-- **Renovate moves the pins**, with no cross-repo credential. Its registry
-  lookups lag the registry by hours, where the App takes minutes, and a
-  lagging lookup could propose an older digest after CI moved the pin and
-  automerge a silent downgrade.
+- **Renovate moves the pins**, with no cross-repo credential: its registry
+  lookups lag by hours, and a lagging one could automerge a silent downgrade.
 
 ## Consequences
 
 - A fresh VM pulls every estate image anonymously at its pinned digest.
-- The pin App deploys to production with no person in the loop, inside the
-  envelope of points 5, 6 and 11: an automated writer under
-  [ADR-007](007-automated-writers.md).
-- A private repo pays twice: its images need a read token on the VM, and
-  GitHub Free has no attestations for private repos, which point 11 needs.
-- An app repo on images needs no self-hosted runner, which shrinks the
-  fork-PR surface of [ADR-023](023-agent-pushes-where-its-session-allows.md).
-- Not decided here: Kubernetes (ADR-010), multi-arch images and an image
-  retention policy.
+- The pin App deploys with no person in the loop, inside points 5, 6 and 11:
+  an automated writer under [ADR-007](007-automated-writers.md).
+- A private repo's images would need a read token on the VM and could not be
+  attested (point 11 needs that).
+- An app on images needs no self-hosted runner, which shrinks the fork-PR
+  surface of [ADR-023](023-agent-pushes-where-its-session-allows.md).
+- Not decided here: Kubernetes (ADR-010), multi-arch, image retention.

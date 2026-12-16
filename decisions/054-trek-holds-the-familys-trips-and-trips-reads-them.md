@@ -1,0 +1,70 @@
+# ADR-054: TREK holds the family's trips and trips reads them
+
+- **Status:** Accepted (2026-12-16)
+- **Related:** [ADR-047](047-trips-public-code-private-data.md) (supersedes its points 3 to 6), [ADR-004](004-app-backend-and-identity.md) (points 1 and 8), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md) (point 17), [ADR-022](022-home-route-for-access-only-apps.md) (point 4)
+
+## Context
+
+The family tries TREK, a ready-made trip planner, under ADR-004 point 8,
+while `trips.khe.ee` keeps its own copy of the same trips in git. Every
+booking and changed day goes into both. We chose one place for the
+data and the atlas's own look for reading it. A backend of the atlas's own,
+with its own database and editing, would take months to build much of what
+TREK already does.
+
+## Decision
+
+1. **TREK holds every trip and its journal,** and a trip is edited only
+   there. TREK is no longer on trial.
+2. **Trips reads TREK through a read-only reader** that the trips repo
+   builds, as a machine client over TREK's MCP interface with read scopes
+   only. It is not a backend in ADR-004's sense: it has no identity, writes
+   nothing and keeps no data of its own beyond a cache.
+3. **The reader is an allowlist.** TREK's answers carry booking codes, notes
+   and member accounts, so only what the atlas's trip document names leaves
+   the reader, and every booking code it has read is removed from every
+   string. TREK's raw answers never reach a browser.
+4. **The atlas keeps only what TREK has no place for, one place per fact:**
+   presentation (colours, cover drawings, base names and photos, photo picks,
+   share settings) in a private overlay, and generated weather and roads.
+5. **A plan share reads the reader live,** through the atlas's share filter
+   and the same scrub, only for a trip marked for it and never with its
+   journal. It is the reader's first public path; no rebuild schedule and no
+   automated writer are added for it.
+6. **The reader runs as an exception to ADR-008** (point 17 there), since the
+   trips repo is private and the reader needs private data beside it.
+7. **The atlas builds no edit backend.** Study's sync is the first backend
+   the estate builds (ADR-004 point 1).
+8. **The private data repo still owns the deploy** of the atlas, the reader
+   and the share sites, and checks the public demo against the family's data
+   for leaks.
+
+## Alternatives considered
+
+- **The atlas's own backend and database** (ADR-047 points 3 to 6): months
+  of work to build much of TREK again.
+- **TREK for plans, the atlas's own copy for memories:** two places for the
+  same facts.
+- **TREK's public REST API:** it returns no images, tags, flight endpoints,
+  budget, to-dos or journal.
+- **The web server passing TREK's JSON through:** every device would hold
+  booking codes and account emails.
+- **A fork of TREK, or a plugin for the look:** TREK's phone interface
+  changes often, which would be a standing upkeep.
+- **A scheduled copy of TREK into git:** an automated writer, and a page as
+  old as its last copy.
+
+## Consequences
+
+- An edit in TREK shows on the next reload, with no commit.
+- A TREK update can change what its tools return. The reader then serves the
+  last good read until it is fixed.
+- A plan share now depends on the homelab for current data, and falls back
+  to the data its page was built with.
+- Trip text from TREK is in Estonian only; the language toggle translates the
+  page's own words.
+- Journal photos linked from the photo library are shown, photos uploaded into
+  TREK are not, since TREK serves them only to a signed-in browser.
+- Trips not yet in TREK stay in the atlas's document until moved. This
+  replaces the comparison with a ready-made planner that was to end on
+  2027-01-31.
