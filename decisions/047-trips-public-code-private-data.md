@@ -1,6 +1,6 @@
 # ADR-047: Trips: public app code, private trips, deployed by the data repo
 
-- **Status:** Accepted (2026-12-16)
+- **Status:** Accepted (2026-12-17)
 - **Related:** [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (supersedes points 3 to 6), [ADR-001](001-repo-per-product.md) (deviates, as ADR-031 does: a public app deployed by its private data repo), [ADR-004](004-app-backend-and-identity.md) (point 5: the agent's edits arrive as proposals), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
 ## Context
@@ -33,8 +33,8 @@ public code, private content, the content repo owning the deploy.
    The family's trips are in TREK
    ([ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md));
    their photo picks, the planning criteria, what the atlas keeps of its
-   own, the app's secrets and the deploy live in a private
-   `khe-trips-data`. The old repo's history is archived privately, not
+   own, the archive of the family's old trip copies, the app's secrets and
+   the deploy live in a private `khe-trips-data`. The old repo's history is archived privately, not
    deleted.
 2. **Files enter the public repo by allowlist.** No upcoming trip's name or
    dates appear in it, in its docs or in an estate ADR, since a public date

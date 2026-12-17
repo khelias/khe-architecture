@@ -1,6 +1,6 @@
 # ADR-054: TREK holds the family's trips and trips reads them
 
-- **Status:** Accepted (2026-12-16)
+- **Status:** Accepted (2026-12-17)
 - **Related:** [ADR-047](047-trips-public-code-private-data.md) (supersedes its points 3 to 6), [ADR-004](004-app-backend-and-identity.md) (points 1 and 8), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md) (point 17), [ADR-022](022-home-route-for-access-only-apps.md) (point 4)
 
 ## Context
@@ -27,6 +27,8 @@ TREK already does.
 4. **The atlas keeps only what TREK has no place for, one place per fact:**
    presentation (colours, cover drawings, base names and photos, photo picks,
    share settings) in a private overlay, and generated weather and roads.
+   What TREK has no named field for is held in TREK by conventions the reader
+   understands, so a family edit in TREK needs no change here.
 5. **A plan share reads the reader live,** through the atlas's share filter
    and the same scrub, only for a trip marked for it and never with its
    journal. It is the reader's first public path; no rebuild schedule and no
@@ -65,6 +67,7 @@ TREK already does.
   page's own words.
 - Journal photos linked from the photo library are shown, photos uploaded into
   TREK are not, since TREK serves them only to a signed-in browser.
-- Trips not yet in TREK stay in the atlas's document until moved. This
-  replaces the comparison with a ready-made planner that was to end on
+- Every trip is TREK's, the older ones moved by a script, and the atlas's
+  bundled document is retired. Their old copies stay as a private archive.
+  This replaces the comparison with a ready-made planner that was to end on
   2027-01-31.
