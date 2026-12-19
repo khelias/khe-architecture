@@ -1,6 +1,6 @@
 # ADR-054: TREK holds the family's trips and trips reads them
 
-- **Status:** Accepted (2026-12-17)
+- **Status:** Accepted (2026-12-19)
 - **Related:** [ADR-047](047-trips-public-code-private-data.md) (supersedes its points 3 to 6), [ADR-004](004-app-backend-and-identity.md) (points 1 and 8), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md) (point 17), [ADR-022](022-home-route-for-access-only-apps.md) (point 4)
 
 ## Context
@@ -37,9 +37,9 @@ TREK already does.
    trips repo is private and the reader needs private data beside it.
 7. **The atlas builds no edit backend.** Study's sync is the first backend
    the estate builds (ADR-004 point 1).
-8. **The private data repo still owns the deploy** of the atlas, the reader
-   and the share sites, and checks the public demo against the family's data
-   for leaks.
+8. **The trips repo owns the deploy** of the atlas, the reader and the share
+   sites, and checks the public demo against the family's data for leaks; it
+   stays one private repo while ADR-047's split waits.
 
 ## Alternatives considered
 

@@ -1,6 +1,6 @@
 # ADR-047: Trips: public app code, private trips, deployed by the data repo
 
-- **Status:** Accepted (2026-12-17)
+- **Status:** Accepted (2026-12-19)
 - **Related:** [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (supersedes points 3 to 6), [ADR-001](001-repo-per-product.md) (deviates, as ADR-031 does: a public app deployed by its private data repo), [ADR-004](004-app-backend-and-identity.md) (point 5: the agent's edits arrive as proposals), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
 ## Context
@@ -25,6 +25,10 @@ The stories app solved the same shape in
 public code, private content, the content repo owning the deploy.
 
 ## Decision
+
+Points 1 and 2 wait: with the trips in TREK, what stays private is small, so
+`khe-trips` stays one private repo until a template or an attested image is
+wanted, and then they apply as written.
 
 1. **Two homes.** The code lives in a new public `khe-trips` whose history
    starts clean: no commit in it has ever held family data. It carries the
