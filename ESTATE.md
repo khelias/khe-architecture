@@ -78,5 +78,5 @@ the source of truth is in that repo:
 - [khe-ai-adventure/ROADMAP.md](https://github.com/khelias/khe-ai-adventure/blob/main/ROADMAP.md) - playtest gates, model strategy, prompt work
 - [khe-homelab/ROADMAP.md](https://github.com/khelias/khe-homelab/blob/main/ROADMAP.md) - offsite backup, DR, hardware, service wishlist
 - [khe-home-assistant/ROADMAP.md](https://github.com/khelias/khe-home-assistant/blob/main/ROADMAP.md) - house automation phases, the self-running house
-- [khe-trips/ROADMAP.md](https://github.com/khelias/khe-trips/blob/main/ROADMAP.md) - scope decision, trip sharing, backend and co-editing, template publication
+- [khe-trips/ROADMAP.md](https://github.com/khelias/khe-trips/blob/main/ROADMAP.md) - scope, the trips read from TREK, trip sharing, template publication
 - khe-workspace, khe-sites, khe-ui, khelias, ha-estfeed, khe-albums, khe-bunny-tales, khe-stories, khe-deals, khe-deals-watches, khe-workshop, khe-workshop-data, khe-house3d, khe-makett, khe-kavand - no standalone ROADMAP.md (covered inline or in the private khe-meta roadmap)
