@@ -27,6 +27,9 @@ sources are private.
    [khe-workshop](https://github.com/khelias/khe-workshop).** It holds each
    part's source, its checks, the tools that build its page data and the
    room's code.
+   Maps generated from open data, a country, a region or a city, are khe-workshop
+   parts or specs under its `parts/relief-map/` (khe-workshop ADR-004), not
+   khe-makett's, even though both turn geodata into prints (amended 2026-12-20).
 2. **Family data stays in the private working layer, the private repo
    [khe-workshop-data](https://github.com/khelias/khe-workshop-data).** That is
    the family's stamp text, the slicer projects, the printer's profile, the
