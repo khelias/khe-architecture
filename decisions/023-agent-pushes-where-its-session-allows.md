@@ -1,6 +1,6 @@
 # ADR-023: The agent pushes and merges its own work where its session allows
 
-- **Status:** Accepted (2026-12-05)
+- **Status:** Accepted (2026-12-21)
 - **Supersedes:** [ADR-020](020-agent-work-through-pull-requests.md)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-014](014-shared-ui-packages.md), [ADR-027](027-attended-and-unattended-agent-tiers.md)
 
@@ -47,10 +47,11 @@
    [commit gate rules](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md).
    On the homelab VM the agent is a user without sudo or the docker group
    whose key runs only the fixed commands of a root-owned [dispatcher](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md)
-   a person installs (amended 2026-12-05). The way back is a revert commit
-   pushed the same way. The agent is Claude Code or, on the laptop, also
-   Antigravity, each pushing only through the workspace gate; a harness
-   that cannot load it does not commit or push (ADR-027).
+   a person installs (amended 2026-12-05), and one of its commands runs a job
+   from `main` inside the reach it fixes (2026-12-21). The way back is a
+   revert commit pushed the same way. The agent is Claude Code or, on the
+   laptop, also Antigravity, each pushing only through the workspace gate; a
+   harness that cannot load it does not commit or push (ADR-027).
 4. **Private repos stay without branch rules.** What protects them is access
    (one collaborator) and backup. GitHub Pro is not bought for this.
 5. **Every repo with a self-hosted runner requires approval of fork PR runs
@@ -78,12 +79,11 @@ Under ADR-007 the agent Acts where its session may push, else Proposes.
   personal data at all.
 - A pull request can edit its own workflow to weaken the required job,
   which is why a workflow diff stays with a person.
-- Root work on the homelab VM goes through a deploy, a pre-written workflow
-  or a person; a deploy still runs with the docker group, in git and logged.
+- Root work on the homelab VM goes through a deploy, a pre-written workflow,
+  a dispatcher job or a person; deploys and jobs are in git and logged.
 - The gate matches the command line: a push inside a script or an alias is
-  not seen; branch rules (point 1) still stop a force push. CI's rules lag
-  the local ones until a repo moves its pin of the scan.
-- A force push or a branch deletion needs a settings change first.
+  not seen; branch rules (point 1) still stop a force push or a deletion,
+  short of a settings change. CI's rules lag until a repo moves its scan pin.
 - The account is the single point of failure: whoever holds it can run code
   on the home network through any runner. It has two-factor authentication.
 - Revisit if a second collaborator joins, if the repos move to an
