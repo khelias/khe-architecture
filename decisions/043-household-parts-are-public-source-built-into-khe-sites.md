@@ -34,7 +34,7 @@ sources are private.
    printer's job history, which is the record of what was printed. A public
    part carries neutral defaults, and the family's values are parameters
    applied from outside the repo (amended 2026-12-12). A published part may
-   carry a 3MF project made from its slicer project: its colours in place, with
+   carry 3MF projects made from its slicer projects, one per plate: its colours in place, with
    our process and filament settings on the slicer's stock printer preset. The printer's identity (its host, keys, serial and
    address) and its config snapshot stay private (amended 2026-12-20,
    [khe-workshop ADR-001](https://github.com/khelias/khe-workshop/blob/main/docs/decisions/001-published-parts-carry-their-proof.md)
