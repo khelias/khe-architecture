@@ -33,11 +33,18 @@ sources are private.
    exact files that were printed, every project that is not public and the
    printer's job history, which is the record of what was printed. A public
    part carries neutral defaults, and the family's values are parameters
-   applied from outside the repo (amended 2026-12-12).
+   applied from outside the repo (amended 2026-12-12). A published part may
+   carry a 3MF project made from its slicer project: its colours in place, with
+   our process and filament settings on the slicer's stock printer preset. The printer's identity (its host, keys, serial and
+   address) and its config snapshot stay private (amended 2026-12-20,
+   [khe-workshop ADR-001](https://github.com/khelias/khe-workshop/blob/main/docs/decisions/001-published-parts-carry-their-proof.md)
+   point 3).
 3. **The list of terms that must not appear publicly is private too.** The
    public check searches every file for those terms when the private list is
    beside the checkout, and a history search runs before a push. The list is
-   never copied into a public repo.
+   never copied into a public repo. A second private list holds names that are
+   searched as whole words, since some are inside common words (amended
+   2026-12-20).
 4. **khe-sites builds the room from a checkout of khe-workshop,** as it builds
    `/ha/`. The room is plain ES modules with a vendored three.js and a
    standard-library Python builder, so the homelab runner installs nothing new.
@@ -66,8 +73,8 @@ sources are private.
 
 - A part's public history cannot be taken back, so a part is added only after
   the terms search passes on the whole repo.
-- Generated page data has to be committed, because G-code cannot be made in CI
-  without the printer's profile. The repo's own decisions set its size budget.
+- Generated page data has to be committed, because G-code cannot be made in CI,
+  which has no slicer. The repo's own decisions set its size budget.
 - khe-sites gains a build input. Its checkout of khe-workshop is one more
   source that can break the site's build, as khe-home-assistant already is.
 - A repo row on the architecture page appears before the room does. The room
