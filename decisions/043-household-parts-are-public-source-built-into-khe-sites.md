@@ -48,6 +48,8 @@ sources are private.
 4. **khe-sites builds the room from a checkout of khe-workshop,** as it builds
    `/ha/`. The room is plain ES modules with a vendored three.js and a
    standard-library Python builder, so the homelab runner installs nothing new.
+   That holds for the public build; the private build of point 6 also runs Node
+   (amended 2026-12-20).
 5. **khe-workshop does not deploy anything itself.** It has no runner, no
    secrets and no container image.
 6. **khe-workshop-data builds and deploys a private room** at
@@ -57,7 +59,11 @@ sources are private.
    stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md))
    and trips ([ADR-047](047-trips-public-code-private-data.md)) data repos do:
    the private repo owns the private build, khe-sites still builds the public
-   room (amended 2026-12-12).
+   room (amended 2026-12-12). The private room carries the family header and
+   footer, rendered by khe-workshop's own `--projects` build from `@khelias/ui`
+   (already its devDependency) with Node, so khe-workshop-data's deploy installs
+   Node and runs `npm ci` in the pinned checkout; khe-sites fills only the public
+   room's shell (amended 2026-12-20).
 
 ## Alternatives considered
 
