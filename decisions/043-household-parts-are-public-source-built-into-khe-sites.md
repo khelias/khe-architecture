@@ -1,6 +1,6 @@
 # ADR-043: Household parts are public source, and khe-sites builds their room
 
-- **Status:** Accepted (2026-11-19)
+- **Status:** Accepted (2026-12-20)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-016](016-static-fallback-at-the-edge.md) (the room is static, so the edge copy serves it), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the room's stage is a canvas with its own look)
 
 ## Context
