@@ -39,9 +39,9 @@
    agent work to `main` through a pull request that merges only when its
    CI check and the personal-data scan pass, with no review, and with a
    merge commit so the shas the working notes cite survive. Other repos
-   commit to `main` and push. The routes and what stays with a person (a
-   push of another session's commits, a workflow change, a release that
-   cannot be undone, secrets, destructive commands) are in the
+   commit to `main` and push, release tags included (amended 2026-12-22).
+   The routes and what stays with a person (a push of another session's
+   commits, a workflow change, secrets, destructive commands) are in the
    [workspace `AGENTS.md`](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md),
    the gate's push refusals, the envelope this decision relies on, in its
    [commit gate rules](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md).
