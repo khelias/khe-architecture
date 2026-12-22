@@ -1,6 +1,6 @@
 # ADR-043: Household parts are public source, and khe-sites builds their room
 
-- **Status:** Accepted (2026-12-20)
+- **Status:** Accepted (2026-12-22)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-016](016-static-fallback-at-the-edge.md) (the room is static, so the edge copy serves it), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the room's stage is a canvas with its own look)
 
 ## Context
@@ -36,12 +36,11 @@ sources are private.
    exact files that were printed, every project that is not public and the
    printer's job history, which is the record of what was printed. A public
    part carries neutral defaults, and the family's values are parameters
-   applied from outside the repo (amended 2026-12-12). A published part may
-   carry 3MF projects made from its slicer projects, one per plate: its colours in place, with
-   our process and filament settings on the slicer's stock printer preset. The printer's identity (its host, keys, serial and
-   address) and its config snapshot stay private (amended 2026-12-20,
-   [khe-workshop ADR-001](https://github.com/khelias/khe-workshop/blob/main/docs/decisions/001-published-parts-carry-their-proof.md)
-   point 3).
+   applied from outside the repo (amended 2026-12-12); slices and downloads go
+   to the homelab's print store ([ADR-055](055-large-files-stay-out-of-git.md),
+   amended 2026-12-22). A published part may carry 3MF projects made from its
+   slicer projects ([khe-workshop ADR-001](https://github.com/khelias/khe-workshop/blob/main/docs/decisions/001-published-parts-carry-their-proof.md)
+   point 3); the printer's identity and config stay private (amended 2026-12-20).
 3. **The list of terms that must not appear publicly is private too.** The
    public check searches every file for those terms when the private list is
    beside the checkout, and a history search runs before a push. The list is
