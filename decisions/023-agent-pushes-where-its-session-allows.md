@@ -40,8 +40,8 @@
    CI check and the personal-data scan pass, with no review, and with a
    merge commit so the shas the working notes cite survive. Other repos
    commit to `main` and push, release tags included (amended 2026-12-22).
-   The routes and what stays with a person (a push of another session's
-   commits, a workflow change, secrets, destructive commands) are in the
+   The routes and what stays with a person (a push that waits for their look,
+   a workflow change that widens access, secrets, destructive commands) are in the
    [workspace `AGENTS.md`](https://github.com/khelias/khe-workspace/blob/main/AGENTS.md),
    the gate's push refusals, the envelope this decision relies on, in its
    [commit gate rules](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md).
@@ -77,8 +77,8 @@ Under ADR-007 the agent Acts where its session may push, else Proposes.
 - The CI scan runs after the branch is public, so it guards `main` and the
   deploy, not exposure; the local gate stays the guard against publishing
   personal data at all.
-- A pull request can edit its own workflow to weaken the required job,
-  which is why a workflow diff stays with a person.
+- A pull request can weaken its own required job, so a workflow diff takes a
+  security review first, and a person when it widens access (2026-12-22).
 - Root work on the homelab VM goes through a deploy, a pre-written workflow,
   a dispatcher job or a person; deploys and jobs are in git and logged.
 - The gate matches the command line: a push inside a script or an alias is
