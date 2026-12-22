@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-11-21)
 - **Supersedes:** [ADR-033](033-story-pictures-are-content.md), [ADR-036](036-the-stories-reader-is-app-code.md)
-- **Related:** [ADR-001](001-repo-per-product.md) (deviates: a public app deployed by its private content repo), [ADR-016](016-static-fallback-at-the-edge.md) (deviates from points 1-2), [ADR-029](029-family-stories-are-published-with-the-childrens-names.md) (replaces point 4 for stories published from now on), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the family build's own look), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (amends point 10, extends point 14), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (extends point 8 to every installed app)
+- **Related:** [ADR-001](001-repo-per-product.md) (deviates: a public app deployed by its private content repo), [ADR-016](016-static-fallback-at-the-edge.md) (deviates from points 1-2), [ADR-029](029-family-stories-are-published-with-the-childrens-names.md) (replaces point 4 for stories published from now on), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the family build's own look), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (extends point 14), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (extends point 8 to every installed app)
 
 ## Context
 
@@ -51,9 +51,9 @@ in it runs with that origin's rights.
    [`AGENTS.md`](https://github.com/khelias/khe-stories/blob/main/AGENTS.md)
    says.
 9. **The AI voice is disclosed** on every build (AI Act Art. 50).
-10. **A story's picture is an SVG file in the content repo**, shipped
-    through the content contract beside its text; without one the app draws
-    its fallback scene.
+10. **A story's picture is an SVG or WebP file in the content repo**,
+    shipped through the content contract beside its text; without one the
+    app draws its fallback scene.
 11. **How a picture is made is the content repo's concern.** The public
     repo holds its demo stories' pictures only.
 12. **The app draws a picture as an image, never inline**, so the file

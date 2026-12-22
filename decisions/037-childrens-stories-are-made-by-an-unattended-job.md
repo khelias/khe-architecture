@@ -1,7 +1,7 @@
 # ADR-037: The children's stories are made by an unattended job from a request the app sends
 
 - **Status:** Proposed (2026-11-21)
-- **Related:** [ADR-004](004-app-backend-and-identity.md) (points 2, 5 and 6 do not apply to these stories), [ADR-027](027-attended-and-unattended-agent-tiers.md) (points 4-6 are the job's boundary), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (amends point 10, extends point 14), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (how a child's phone may send a request)
+- **Related:** [ADR-004](004-app-backend-and-identity.md) (points 2, 5 and 6 do not apply to these stories), [ADR-027](027-attended-and-unattended-agent-tiers.md) (points 4-6 are the job's boundary), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (extends point 14), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (how a child's phone may send a request)
 
 ## Context
 
@@ -50,9 +50,9 @@ points 4-6 already describe an unattended job on the subscription.
    child's request is the acceptance. The service's queue, paired devices
    and push subscriptions hold no story, and losing them means pairing and
    asking for notifications again.
-6. **A child's story may have a raster picture.** This amends ADR-031
-   point 10 for the children's shelf only; point 13's checks apply, with
-   raster rules beside the SVG ones, and it is still drawn as an image.
+6. **A child's story may have a raster picture**, as every story may
+   (ADR-031 point 10); point 13's checks apply, with raster rules beside
+   the SVG ones, and it is still drawn as an image.
 7. **The reader also runs on Linux x86 CPU**, extending ADR-031 point 14.
    The macOS reading of existing stories does not change.
 
