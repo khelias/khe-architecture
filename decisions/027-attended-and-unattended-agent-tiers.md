@@ -27,9 +27,9 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    GitHub-hosted Actions with Anthropic's Claude Code action, never on
    `agent-vm` or the homelab's runner.
 2. **The attended tier controls Home Assistant.** Its envelope under
-   [ADR-007](007-automated-writers.md): every Home Assistant write asks us,
-   in auto mode too, and none touches the heat pump or ventilation, which
-   the house's writer register reserves. Fallback: revoke the token.
+   [ADR-007](007-automated-writers.md): it puts its own change live unasked
+   (amended 2026-12-22; on `agent-vm` each write asks), any other write asks us,
+   none touches the heat pump or ventilation. Fallback: revoke the token.
 3. **The attended tier's Bash on `agent-vm` runs in Claude Code's sandbox
    in strict mode,** with no unsandboxed retry, outbound traffic only to a
    fixed list and the keys out of its reach. A few commands written alone
