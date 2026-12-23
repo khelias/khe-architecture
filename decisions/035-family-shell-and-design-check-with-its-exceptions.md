@@ -52,12 +52,12 @@ each have a mood of their own, so the exception became the rule.
     pages. The app shows it for a visit from a frame page; otherwise, and always when
     installed, the product view: its own logo, title, language switcher, a theme
     toggle where it has one, and a khe.ee link in the footer, decided by the
-    shared package before first paint. A game may hide it during play. A demo has a
-    neutral line on what it shows and keeps private, with a link on for the
-    family ([khe-ui ADR-006](https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md)).
+    shared package before first paint. A game may hide it during play. A demo says
+    what is made up in two or three words under its name, and its rooms menu ends in a
+    link for the family ([khe-ui ADR-006](https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md)).
 12. **Unejänku's family build** also draws its own header and footer, in its night
     theme only. The public build keeps the family's over its sky and says what
-    it holds under the list of stories, not in a demo line; both show the footer there only.
+    it holds under the list of stories, not under its name; both show the footer there only.
 13. **The adventure game** has its own look below the header.
 14. **khe-makett's side business** is outside the family: no header, no check.
 15. **The trip atlas** draws all of it, header included (khe-trips ADR-015 to 017),
