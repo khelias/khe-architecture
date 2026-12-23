@@ -27,7 +27,10 @@ estate reads.
 
 A public repo, `khe-architecture`, holds the estate's architecture: the
 decisions in `decisions/` and the estate index `ESTATE.md`. Whatever
-publishes or cites them reads them from there; nothing is copied.
+publishes or cites them reads them from there; nothing is copied. One
+narrow exception: `khe-sites` writes a short question and answer for each
+decision, in both of its languages, beside the decision's own text (amended
+2026-12-23).
 
 `khe-meta` stays private, for the reason ADR-005 gave, restated here
 because this ADR replaces it: it holds the house documentation, the working
@@ -66,8 +69,10 @@ Markdown docs, so a citation does not name the repo that holds it.
 - The decisions are in a public repo, so the personal-data scan that runs
   before each commit in public repos covers them; as part of a private repo
   they were outside it.
-- A new or changed decision reaches `khe.ee/architecture` on the next
-  `khe-sites` deploy, with no credential and no copy in between.
+- A changed decision reaches `khe.ee/architecture` on the next `khe-sites`
+  deploy, with no credential and no copy in between. A new one stops that
+  site's build until it has its question and answer; a changed one does not,
+  so its answer there is reread by hand.
 - `khe-architecture` gets the default-branch rules of
   [ADR-023](023-agent-pushes-where-its-session-allows.md), like every public repo.
 - What ADR-005 required of `khe-meta` still holds: private is not a place
