@@ -56,11 +56,11 @@ Unejänku's children's build, a product opened directly, a side business.
     paint. On a phone a game screen may hide it during play; the picker keeps
     it. A demo's frame has a neutral line on what it shows and keeps private,
     with a link on for the family ([khe-ui ADR-006](https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md)).
-12. **Unejänku's family build draws its own header and footer** (its mark,
-    name and language switch; the voice credit, privacy notice and a khe.ee
-    link) as app markup outside points 1, 6 and 8, with no theme toggle in
-    its night theme. The public build keeps the family's, setting their
-    custom properties over its sky.
+12. **Unejänku's family build draws its own header and footer** (mark, name,
+    language switch; voice credit, privacy notice, a khe.ee link) outside
+    points 1, 6 and 8, with no theme toggle in its night theme. The public
+    build keeps the family's over its sky; both show the footer on the list
+    of stories, one tap away, not on the path they open on.
 13. **The adventure room's content, all below the header, keeps its own look.**
 14. **khe-makett's side business is not a room:** no header, own look, no check.
 15. **The trips room's atlas draws its own look** (khe-trips ADR-015 to 017):

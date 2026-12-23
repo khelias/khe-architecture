@@ -60,7 +60,7 @@ in it runs with that origin's rights.
     cannot reach the page's script or styles.
 13. **The build rejects an unsafe or oversized picture** against the
     contract's allowlist, which the content repo checks first; the public
-    build carries only its stories' pictures.
+    build carries only its stories' pictures and the path's shared ones.
 14. **The reader is app code in khe-stories** with no family content: the
     voice clips and the names are its inputs. The content repo runs it from
     the pinned app commit, so one pin names the app and the reader.
