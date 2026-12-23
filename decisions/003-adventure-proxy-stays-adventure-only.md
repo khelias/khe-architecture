@@ -5,14 +5,15 @@
 ## Context
 
 `khe-ai-adventure`'s proxy was the estate's first AI backend. It holds the
-provider keys and guards the one generation surface: origin check, HMAC,
-rate limits, an exact schema-hash allowlist, retry guards, a daily spend cap
-and an Estonian editor pass
-([khe-ai-adventure's decision 0002](https://github.com/khelias/khe-ai-adventure/blob/main/docs/decisions/0002-proxy-and-schema-guard.md)).
+provider key and the game's rooms, and guards the one use of a model: the page
+sends short texts, never a prompt, each text is screened before other players
+see it, and there are limits per address and a daily spend cap
+([khe-ai-adventure's decision 0007](https://github.com/khelias/khe-ai-adventure/blob/main/docs/decisions/0007-the-server-holds-the-room.md),
+[0008](https://github.com/khelias/khe-ai-adventure/blob/main/docs/decisions/0008-the-judge-is-claude-sonnet.md)).
 
 Other repos want AI too: hints or authoring assist in `khe-study`, and the
 stories service, which turns a child's recorded idea into text. They need the
-proxy's guards, not its game schemas. The question is whether the proxy
+proxy's guards, not its game. The question is whether the proxy
 becomes a shared AI spine:
 
 - (a) extract a shared AI repo that the apps consume;
