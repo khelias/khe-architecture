@@ -60,15 +60,15 @@ Unejänku's children's build, a product opened directly, a side business.
     name and language switch; the voice credit, privacy notice and a khe.ee
     link) as app markup outside points 1, 6 and 8, with no theme toggle in
     its night theme. The public build keeps the family's, setting their
-    custom properties over its sky. The language switch lives only in the
-    header, the credit only in the footer.
-13. **In the study and adventure rooms everything below the header is
-    content and keeps its own look,** set in each repo's design docs.
+    custom properties over its sky.
+13. **The adventure room's content, all below the header, keeps its own look.**
 14. **khe-makett's side business is not a room:** no header, own look, no check.
 15. **The trips room's atlas draws its own look** (khe-trips ADR-015 to 017):
     own type, header and nav, a colour per trip, the check with reasoned
     opt-outs, also on a plan share; other share sites and the demo keep point 11.
 16. **swipe.khe.ee is a tool:** no header, family values, the check (khe-albums ADR-002).
+17. **Nupukas, the study games, draws its own look** ([khe-study ADR-0009](https://github.com/khelias/khe-study/blob/main/docs/decisions/0009-nupukas-one-lit-shell.md)):
+    name, mark, type, no header, light only, the check with reasoned opt-outs.
 
 ## Alternatives considered
 
