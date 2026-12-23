@@ -17,25 +17,25 @@ Unejänku's children's build, a product opened directly, a side business.
 1. **The shared chrome, the khe.ee pages (the games hub and the house demo's
    frame included) and every room's shell use the family values and rules:** a
    room's ground, type, surfaces, controls, dialogs, notifications, menus and
-   lists around its content. Each room has one accent, in the mark's `.ee` and
-   as its rooms-list dot; the mark's block is Home red in every room. Play
-   areas, canvases, maps and the house drawing keep their own look within the
-   check's ratchet (point 8); state colour is meaning, not an accent.
+   lists around its content. Each room has one accent, in the mark's `.ee`;
+   the mark's block is Home red in every room. Play areas, canvases, maps and
+   the house drawing keep their own look within the check's ratchet (point 8);
+   state colour is meaning, not an accent.
 2. **Every room has a light and a dark theme following the system
    setting.** A room may commit its content to one theme, which its header
    then takes, marked on `<html data-theme>`, and may offer an override.
 3. **[`khe-sites`](https://github.com/khelias/khe-sites) owns the family
    `DESIGN.md`**, the one source of the family values; other repos keep
    only their room in their own design docs and cite it.
-4. **The header's and footer's values, the room accents and the typeface are
-   the shared package's defaults** ([ADR-014](014-shared-ui-packages.md)), in
+4. **The header's and footer's values and the typeface are the shared
+   package's defaults** ([ADR-014](014-shared-ui-packages.md)), in
    both themes; a room sets its own accent. A check in `khe-sites` compares
    the package's colours with `DESIGN.md`.
 5. **A room off the rule says so in its `AGENTS.md`**, citing any exception.
-6. **The header names the room in a rooms menu.** The mark leads to the
-   khe.ee front page; every other page shows the room's name (and an app's
-   after a slash) as a button that opens every room with its dot and note,
-   on a product page in its frame view only (points 11 and 12).
+6. **Every page's header reads the same:** the mark to the khe.ee front page,
+   the menu's chevron, the page's logo and name (none on its privacy and 404
+   pages). The menu is the front page's boxes with each app's logo, and the front
+   page itself; on a product page in its frame view only (points 11 and 12).
 7. **The room list lives in [`khe-ui`](https://github.com/khelias/khe-ui)
    and is presentation** (ADR-014 points 2 and 6): chrome, not app state.
 8. **`@khelias/ui` carries a design check of presentation rules,**
@@ -59,8 +59,8 @@ Unejänku's children's build, a product opened directly, a side business.
 12. **Unejänku's family build draws its own header and footer** (mark, name,
     language switch; voice credit, privacy notice, a khe.ee link) outside
     points 1, 6 and 8, with no theme toggle in its night theme. The public
-    build keeps the family's over its sky; both show the footer on the list
-    of stories, one tap away, not on the path they open on.
+    build keeps the family's over its sky and says what it holds under the list
+    of stories, not in a demo line; both show the footer on that list only.
 13. **The adventure room's content, all below the header, keeps its own look.**
 14. **khe-makett's side business is not a room:** no header, own look, no check.
 15. **The trips room's atlas draws its own look** (khe-trips ADR-015 to 017):
@@ -86,5 +86,5 @@ Unejänku's children's build, a product opened directly, a side business.
   does `khe-home-assistant`, with no npm project.
 - Excepted rooms can drift from the family and honour reduced motion and
   transparency. No referrer: the product view; no Popover API: the mark alone.
-- Revisit when a room needs its own menu links, the rooms outgrow a list, or
+- Revisit when a room needs its own menu links, the menu outgrows nine boxes, or
   two rooms need the same state colours (then shared tokens).
