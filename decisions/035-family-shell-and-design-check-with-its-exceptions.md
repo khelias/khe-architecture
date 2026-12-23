@@ -27,10 +27,10 @@ Unejänku's children's build, a product opened directly, a side business.
 3. **[`khe-sites`](https://github.com/khelias/khe-sites) owns the family
    `DESIGN.md`**, the one source of the family values; other repos keep
    only their room in their own design docs and cite it.
-4. **The room accents are defaults in the shared header package,** since
-   every header shows them all. The other values reach the apps as the
-   header's custom properties ([ADR-014](014-shared-ui-packages.md)), and a
-   check in `khe-sites` compares the package's copy with `DESIGN.md`.
+4. **The header's and footer's values, the room accents and the typeface are
+   the shared package's defaults** ([ADR-014](014-shared-ui-packages.md)), in
+   both themes; a room sets its own accent. A check in `khe-sites` compares
+   the package's colours with `DESIGN.md`.
 5. **A room off the rule says so in its `AGENTS.md`**, citing any exception.
 6. **The header names the room in a rooms menu.** The mark leads to the
    khe.ee front page; every other page shows the room's name (and an app's
