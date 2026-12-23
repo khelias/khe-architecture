@@ -31,10 +31,11 @@ pushes `metrics/agent-loop.json` to `main` with the fixed message
 "agent-loop numbers" when a count changed (`scripts/agent-metrics.sh
 --json`); its review skip is the one ADR-044 point 4 names. Nothing here
 deploys; `khe-sites` builds the decisions pages from this repo at its next
-deploy. That build, its weekly one too, fails on a new ADR, or one that
-comes into or goes out of force, until khe-sites is changed with it: its
-topic in `scripts/architecture-model.mjs`, and its question and answer in
-`src/landing/architecture/copy.js`. The way back from a bad automerge is to revert its
+deploy. Its check fails on a new ADR, or one that comes into or goes out of
+force, until khe-sites is changed with it: its topic in
+`scripts/architecture-model.mjs`, and its question and answer in
+`src/landing/architecture/copy.js`. Until then its deploy publishes the last
+commits that passed and ends red (khe-sites ADR-002). The way back from a bad automerge is to revert its
 commit on `main` and push.
 
 ## Rules

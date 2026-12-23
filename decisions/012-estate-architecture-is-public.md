@@ -70,9 +70,12 @@ Markdown docs, so a citation does not name the repo that holds it.
   before each commit in public repos covers them; as part of a private repo
   they were outside it.
 - A changed decision reaches `khe.ee/architecture` on the next `khe-sites`
-  deploy, with no credential and no copy in between. A new one stops that
-  site's build until it has its question and answer; a changed one does not,
-  so its answer there is reread by hand.
+  deploy, with no credential and no copy in between. A new one is held back
+  until it has its question and answer there, while the site deploys with
+  the last commits that passed
+  ([khe-sites ADR-002](https://github.com/khelias/khe-sites/blob/main/docs/decisions/002-a-broken-source-does-not-block-khe-ee.md),
+  amended 2026-12-24); a changed one is published at once, so its answer
+  there is reread by hand.
 - `khe-architecture` gets the default-branch rules of
   [ADR-023](023-agent-pushes-where-its-session-allows.md), like every public repo.
 - What ADR-005 required of `khe-meta` still holds: private is not a place

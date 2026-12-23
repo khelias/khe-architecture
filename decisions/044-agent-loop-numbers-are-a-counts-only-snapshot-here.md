@@ -44,11 +44,13 @@ and each task's retro records its counts in the task's plan.
 4. **The commit carries the review skip.** The workspace commit gate counts
    a JSON file as code and asks for a review; there is nothing to review in
    generated counts, so the commit names the skip, and the session reports it.
-5. **A bad file is caught twice.** khe-sites fails its build and deploy on a
-   missing key, an unknown key or a count that is not a whole number, so the
-   live page keeps its last good numbers. So that this does not block an
-   unrelated deploy, this repo's check holds the file to the same key set in
-   CI, and the refresh runs it before the push.
+5. **A bad file is caught twice.** khe-sites fails its check on a missing
+   key, an unknown key or a count that is not a whole number, then deploys
+   with the last commits that passed and ends red
+   ([khe-sites ADR-002](https://github.com/khelias/khe-sites/blob/main/docs/decisions/002-a-broken-source-does-not-block-khe-ee.md),
+   amended 2026-12-24), so the live page keeps its last good numbers. This
+   repo's check holds the file to the same key set in CI, and the refresh
+   runs it before the push.
 
 ## Alternatives considered
 
