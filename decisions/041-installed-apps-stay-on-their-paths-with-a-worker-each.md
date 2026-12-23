@@ -5,17 +5,17 @@
 
 ## Context
 
-Four apps are to be installed on phones, tablets and computers: Tarkade
-Mängud, AI Seiklus, Reisipäevik and Unejänku. Each gets its own icon and
+Four apps are installed on phones, tablets and computers: the study games,
+the adventure game, the trip atlas and the stories app. Each gets its own icon and
 name, opens in its own window and starts without a network.
 
-Tarkade Mängud and AI Seiklus share one origin, on two paths. A browser
+The two games share one origin, on two paths. A browser
 identifies an installed app by its manifest `id` and limits it by its
 scope, but Cache Storage belongs to the origin, so two apps there see each
 other's caches.
 
-A service worker outlives the deploy that shipped it. Each site answers an
-unknown path with its `index.html`, so a deleted `sw.js` returns HTML, the
+A service worker outlives the deploy that shipped it. A site that answers an
+unknown path with its `index.html` returns HTML for a deleted `sw.js`; the
 browser rejects that update and the old worker keeps running. The edge copy
 of ADR-016 can also answer for the origin during an outage, and would hand
 out a worker from a tree that may be an hour old.

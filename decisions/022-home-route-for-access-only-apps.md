@@ -11,8 +11,7 @@ Tunnel, and Cloudflare Access in front of the private apps. Access sees only
 traffic that comes through Cloudflare, so an app whose only gate is Access
 had no route inside the home network.
 
-The private apps without a login of their own (the homelab dashboard, the
-trip atlas and the stories app's family build) now have such a route: on
+The private apps without a login of their own now have such a route: on
 the home network and over Tailscale their hostnames resolve to the
 homelab's own reverse proxy. At home nobody types a one-time PIN, the apps
 keep working when the internet line or Cloudflare is down, and abroad,

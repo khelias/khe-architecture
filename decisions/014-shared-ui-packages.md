@@ -23,8 +23,8 @@ kind, so it has to be placed on one side of the presentation line.
 
 ## Decision
 
-1. **Each app repo upgrades its stack on its own schedule.** Renovate keeps
-   each one current; nothing waits for the others. Being on the same
+1. **Each app repo upgrades its stack on its own schedule.** Renovate, where
+   the repo has it, keeps it current; nothing waits for the others. Being on the same
    versions is welcome and is not a goal.
 2. **A shared UI package is allowed** when it lives in its own repo, is
    published with semver, and each app pins it and merges its own bump:
@@ -53,7 +53,8 @@ kind, so it has to be placed on one side of the presentation line.
    that offers an override uses the shared toggle beside the language
    switcher; one that does not says so in its `AGENTS.md`. The package owns
    the footer's anatomy, and the app passes its links and lines.
-8. **The footer's hosting line, "Self-hosted in Estonia", stays** under
+8. **The footer's line that the site runs on a home server in Estonia
+   stays** under
    [ADR-016](016-static-fallback-at-the-edge.md): the homelab serves every
    request while it is up, and the edge copy is only a fallback.
 
@@ -78,9 +79,8 @@ kind, so it has to be placed on one side of the presentation line.
 
 - A header, toggle or footer change is a `khe-ui` release plus one reviewed
   pull request per app; an app that does not merge it stays on its pin.
-- The package stays on 0.x until all four apps run it. Each app's Renovate
-  config turns automerge off for it, since the general rules automerge
-  patches and, from 1.0.0, minors.
+- Each app's Renovate config turns automerge off for the package, since the
+  general rules automerge patches and, from 1.0.0, minors.
 - An agent does not port a pattern between app repos without checking the
   target's versions; the package declares its React major as a peer.
 - The pre-paint theme script is inline, so a content security policy

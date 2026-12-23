@@ -72,8 +72,7 @@ cannot see that hash without reading the other repo's build or the live site.
 - One consent choice per origin: a visitor who answered on any khe.ee page
   is not asked again on the others.
 - The pages depend at runtime on the `khe-sites` build at their origin's
-  root. When the file is missing, the root answers its HTML fallback, the
-  browser refuses it as a script, and the page shows no banner and loads no
+  root. When the file is missing, the root answers 404, and the page shows no banner and loads no
   beacon: it fails toward privacy.
 - The edge copy ([ADR-016](016-static-fallback-at-the-edge.md)) carries
   the banner with the hub root.

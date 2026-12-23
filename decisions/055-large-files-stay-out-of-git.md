@@ -1,6 +1,6 @@
 # ADR-055: Large files stay out of git, private ones on the homelab and public ones on releases
 
-- **Status:** Accepted (2026-12-22)
+- **Status:** Accepted (2026-12-23)
 - **Related:** [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md) (the parts and their private record), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (story audio already lives outside git), [ADR-023](023-agent-pushes-where-its-session-allows.md) (the agent's key on docker-vm)
 
 ## Context
@@ -18,10 +18,11 @@ terms of the free CDN tier in front of khe.ee keep video and large files off it.
    its size limit ([commit gate](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md)).
 2. **Private slices and downloaded models go to a store on the homelab,** never
    served and never copied offsite, reached by the agent's verbs on docker-vm.
-   Our own sources, models and records stay in git. So the store holds only what
+   Our own sources, models and records stay in git, as does a slice kept as
+   proof of a print, packed. So the store holds only what
    can be sliced or downloaded again.
 3. **A public print file that outgrows git goes to a GitHub release** of its
-   repo, and the page links there. A public film goes to YouTube. Neither passes
+   repo, and the page links there. A film goes to YouTube, but a page's own short clips stay with the page. Neither passes
    through the homelab.
 4. **We revisit an object store** when something other than an agent session
    must write large files.

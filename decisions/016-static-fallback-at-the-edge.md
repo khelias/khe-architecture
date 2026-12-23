@@ -1,6 +1,6 @@
 # ADR-016: A Cloudflare Worker serves a copy of the static sites when the homelab is down
 
-- **Status:** Accepted (2026-11-21)
+- **Status:** Accepted (2026-12-23)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-010](010-one-host-docker-compose.md), [ADR-022](022-home-route-for-access-only-apps.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (the edge copy leaves out the stories audio), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (no worker from the edge copy)
 
 ## Context
@@ -9,7 +9,7 @@ Every public KHE frontend is served from the one homelab VM
 ([ADR-010](010-one-host-docker-compose.md)) through Cloudflare Tunnel
 ([ADR-022](022-home-route-for-access-only-apps.md)): the `khe.ee` landing
 with its pages, trip shares and demo, and the `games.khe.ee` hub with its
-games. All of them are static builds. A host outage, a broken deploy or a
+games. All of them are static builds, and a trip share also reads live data. A host outage, a broken deploy or a
 stopped tunnel takes them all off the internet, which ADR-010 accepted.
 
 A copy of static files can live at the edge, but it has to answer on the
@@ -37,16 +37,18 @@ and
    not each app deploying a copy of its own. A scheduled job copies the
    served trees as they are and deploys them when they changed. The
    homelab stays primary; the edge is a fallback only.
-3. **Private builds are not copied**, first the trip atlas, whose build
-   carries the whole private atlas: a third party would become a second
-   place that data rests. The copy is reachable only through the two
+3. **Private builds are not copied:** the trip atlas, the stories app's
+   family build and the private workshop room. A third party would become a
+   second place that data rests. The copy is reachable only through the two
    routes.
 4. **No secret enters the copy.** A file the container writes at start
    from a secret is replaced in the copy by a stub without it, and staging
    fails on a tree that carries one.
 5. **API calls, writes and the health path never fall back.** They get the
    origin's answer, failure included, so a frontend sees that its backend
-   is down and the uptime monitor sees an outage.
+   is down and the uptime monitor sees an outage. A trip share's live reads
+   are the exception: they may end as the copy's 404, and the share then shows
+   the data its page was built with.
 
 ## Alternatives considered
 

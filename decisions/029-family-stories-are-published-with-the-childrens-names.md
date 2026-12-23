@@ -24,8 +24,8 @@ so what they may carry has to be settled before more of them are published.
    on its own.
 2. **The children's first names stay in a published story.** That is the
    parents' consent of 2026-11-15, given at the children's wish.
-3. **Nothing else that identifies the family is published.** The export in
-   khe-bunny-tales refuses a story that still holds the parents' names;
+3. **Nothing else that identifies the family is published.** The checks in
+   khe-bunny-tales refuse a story that still holds the parents' names;
    other real people, schools and the like are renamed or left out by hand
    before a story is chosen. The pets and the family's roles (mum, dad) stay.
 4. **A published story is treated as permanent.** Taking it down removes it
@@ -45,7 +45,7 @@ so what they may carry has to be settled before more of them are published.
 ## Consequences
 
 - Each new story is a deliberate, one-way choice the parents make per
-  story, and the export's name guard is the mechanical check.
+  story, and the name check is the mechanical guard.
 - The private repo stays the single source: the room holds only what the
   export writes.
 - If the children later want their names gone, the page can drop the

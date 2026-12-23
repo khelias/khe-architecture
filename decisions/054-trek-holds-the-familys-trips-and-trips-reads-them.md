@@ -1,13 +1,14 @@
 # ADR-054: TREK holds the family's trips and trips reads them
 
-- **Status:** Accepted (2026-12-19)
-- **Related:** [ADR-047](047-trips-public-code-private-data.md) (supersedes its points 3 to 6), [ADR-004](004-app-backend-and-identity.md) (points 1 and 8), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md) (point 17), [ADR-022](022-home-route-for-access-only-apps.md) (point 4)
+- **Status:** Accepted (2026-12-23)
+- **Supersedes:** [ADR-047](047-trips-public-code-private-data.md)
+- **Related:** [ADR-004](004-app-backend-and-identity.md) (points 1 and 8), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md) (point 17), [ADR-022](022-home-route-for-access-only-apps.md) (point 4)
 
 ## Context
 
-The family tries TREK, a ready-made trip planner, under ADR-004 point 8,
-while `trips.khe.ee` keeps its own copy of the same trips in git. Every
-booking and changed day goes into both. We chose one place for the
+The family tried TREK, a ready-made trip planner, under ADR-004 point 8,
+while `trips.khe.ee` kept its own copy of the same trips in git. Every
+booking and changed day went into both. We chose one place for the
 data and the atlas's own look for reading it. A backend of the atlas's own,
 with its own database and editing, would take months to build much of what
 TREK already does.
@@ -35,15 +36,20 @@ TREK already does.
    automated writer are added for it.
 6. **The reader runs as an exception to ADR-008** (point 17 there), since the
    trips repo is private and the reader needs private data beside it.
-7. **The atlas builds no edit backend.** Study's sync is the first backend
-   the estate builds (ADR-004 point 1).
+7. **The atlas builds no edit backend** (ADR-004 point 1).
 8. **The trips repo owns the deploy** of the atlas, the reader and the share
-   sites, and checks the public demo against the family's data for leaks; it
-   stays one private repo while ADR-047's split waits.
+   sites, and checks the public demo against the family's data for leaks.
+9. **The trips repo stays one private repo.** If its code is ever published, for
+   a template or an attested image, it goes to a new public repo whose history
+   starts clean, by allowlist, since the old history holds every trip in many
+   versions; what is private and the deploy then stay in a private repo.
+10. **No upcoming trip's name or dates appear in a public repo, its docs or an
+    estate ADR,** since a public date says when the house is empty. A plan share
+    (point 5) shows them to whoever we give its link.
 
 ## Alternatives considered
 
-- **The atlas's own backend and database** (ADR-047 points 3 to 6): months
+- **The atlas's own backend and database** (ADR-047): months
   of work to build much of TREK again.
 - **TREK for plans, the atlas's own copy for memories:** two places for the
   same facts.

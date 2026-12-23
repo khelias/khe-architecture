@@ -1,8 +1,8 @@
 # ADR-023: The agent pushes and merges its own work where its session allows
 
-- **Status:** Accepted (2026-12-21)
+- **Status:** Accepted (2026-12-23)
 - **Supersedes:** [ADR-020](020-agent-work-through-pull-requests.md)
-- **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-014](014-shared-ui-packages.md), [ADR-027](027-attended-and-unattended-agent-tiers.md)
+- **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-014](014-shared-ui-packages.md), [ADR-027](027-attended-and-unattended-agent-tiers.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a job that commits stories with nobody in the session)
 
 ## Context
 
@@ -30,9 +30,9 @@
    default branch**, with no bypass. The settings are in
    [`ESTATE.md` "Adding a repo"](https://github.com/khelias/khe-architecture/blob/main/ESTATE.md#adding-a-repo).
 2. **A repo whose push to `main` deploys also requires its CI check.**
-   Admins are not bound by it, so an emergency push stays possible and
-   GitHub reports it. A private repo (point 4) deploys only from a job that
-   `needs:` its full check, as makett.khe.ee does (amended 2026-11-26).
+   Admins are not bound by it, so an emergency push stays possible (khe-stories
+   is stricter and binds them). A private repo (point 4) deploys only after its
+   check; khe-trips leaves its browser tests to the gate, to save CI minutes.
 3. **The agent pushes, opens pull requests and turns on auto-merge itself
    where its session allows it; where it does not, it hands the same
    commands to a person.** A public repo on the pull request route takes

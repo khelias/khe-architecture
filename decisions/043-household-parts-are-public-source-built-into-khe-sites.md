@@ -1,6 +1,6 @@
 # ADR-043: Household parts are public source, and khe-sites builds their room
 
-- **Status:** Accepted (2026-12-22)
+- **Status:** Accepted (2026-12-23)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-016](016-static-fallback-at-the-edge.md) (the room is static, so the edge copy serves it), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the room's stage is a canvas with its own look)
 
 ## Context
@@ -32,11 +32,12 @@ sources are private.
    khe-makett's, even though both turn geodata into prints (amended 2026-12-20).
 2. **Family data stays in the private working layer, the private repo
    [khe-workshop-data](https://github.com/khelias/khe-workshop-data).** That is
-   the family's stamp text, the slicer projects, the printer's profile, the
-   exact files that were printed, every project that is not public and the
+   the family's stamp text, the slicer projects, the printed files kept as
+   proof, every project that is not public and the
    printer's job history, which is the record of what was printed. A public
    part carries neutral defaults, and the family's values are parameters
-   applied from outside the repo (amended 2026-12-12); slices and downloads go
+   applied from outside the repo (amended 2026-12-12). The printer's profile is in
+   the private house documentation; other slices and downloads go
    to the homelab's print store ([ADR-055](055-large-files-stay-out-of-git.md),
    amended 2026-12-22). A published part may carry 3MF projects made from its
    slicer projects ([khe-workshop ADR-001](https://github.com/khelias/khe-workshop/blob/main/docs/decisions/001-published-parts-carry-their-proof.md)
@@ -57,10 +58,8 @@ sources are private.
 6. **khe-workshop-data builds and deploys a private room** at
    `workshop.khe.ee` from a pinned khe-workshop commit, behind Cloudflare
    Access with a home route ([ADR-022](022-home-route-for-access-only-apps.md)).
-   It deviates from [ADR-001](001-repo-per-product.md) as the
-   stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md))
-   and trips ([ADR-047](047-trips-public-code-private-data.md)) data repos do:
-   the private repo owns the private build, khe-sites still builds the public
+   It deviates from [ADR-001](001-repo-per-product.md) as the stories' content
+   repo does ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)): the private repo owns the private build, khe-sites still builds the public
    room (amended 2026-12-12). The private room carries the family header and
    footer, rendered by khe-workshop's own `--projects` build from `@khelias/ui`
    (already its devDependency) with Node, so khe-workshop-data's deploy installs
@@ -85,5 +84,3 @@ sources are private.
   which has no slicer. The repo's own decisions set its size budget.
 - khe-sites gains a build input. Its checkout of khe-workshop is one more
   source that can break the site's build, as khe-home-assistant already is.
-- A repo row on the architecture page appears before the room does. The room
-  goes live only when its first part is published with proof.

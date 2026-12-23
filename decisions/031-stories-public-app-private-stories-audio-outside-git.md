@@ -1,6 +1,6 @@
 # ADR-031: Stories: public app code, private stories, audio outside git
 
-- **Status:** Accepted (2026-11-21)
+- **Status:** Accepted (2026-12-23)
 - **Supersedes:** [ADR-033](033-story-pictures-are-content.md), [ADR-036](036-the-stories-reader-is-app-code.md)
 - **Related:** [ADR-001](001-repo-per-product.md) (deviates: a public app deployed by its private content repo), [ADR-016](016-static-fallback-at-the-edge.md) (deviates from points 1-2), [ADR-029](029-family-stories-are-published-with-the-childrens-names.md) (replaces point 4 for stories published from now on), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the family build's own look), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (extends point 14), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (extends point 8 to every installed app)
 
@@ -35,14 +35,15 @@ in it runs with that origin's rights.
    [ADR-014](014-shared-ui-packages.md) holds. Layout: khe-stories
    [`docs/content.md`](https://github.com/khelias/khe-stories/blob/main/docs/content.md).
 4. **A story published from the move on can be withdrawn** everywhere,
-   offline copies included, replacing ADR-029 point 4 for those stories.
+   offline copies included, replacing ADR-029 point 4 for those stories. Its
+   film on YouTube, if it has one, is taken down there by hand.
 5. **The edge copy holds the public build without its audio**, a deviation
    from ADR-016 points 1-2; in an outage the page shows the text.
 6. **The family build sits behind Cloudflare Access at `stories.khe.ee`**,
    open from home as the trip atlas is, never in the edge copy, with the
    product view only and the room's own look (exceptions in ADR-035).
 7. **The public build holds only published stories and checks its own
-   output for leaks**: no unpublished story, no name the export refuses
+   output for leaks**: no unpublished story, no name the checks refuse
    (ADR-029 point 3), no source maps. A story has one text.
 8. **A service worker and offline storage, the estate's first.** Audio is
    stored only when the listener saves a story and otherwise never passes
@@ -81,8 +82,7 @@ in it runs with that origin's rights.
 
 ## Consequences
 
-- A build needs both repos, and a pin bump is a deliberate commit; a
-  reading change is a khe-stories pull request, a bump and a voice tag.
+- A build needs both repos; a reading change is a khe-stories pull request, a pin bump and a voice tag.
 - Losing the disk and the offsite copy loses readings that can be made
   again, not restored.
 - A withdrawn story stays on a device until it next opens the app online.

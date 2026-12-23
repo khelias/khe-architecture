@@ -46,7 +46,7 @@ whose first constraint is this decision.
   RAM that is already short, and it would mean rewriting every Compose stack
   and the deploy around it.
 - **A separate small k3s VM for the estate's own apps only** (the adventure
-  game, then the `khe-trips` and `khe-study` backends), with Flux image
+  game and the stories service, then `khe-study`'s backend), with Flux image
   automation and signature checks in place of the pin PRs, health-gated
   rollouts and a namespace per app. This is the named next step, not a
   rejected one. The pin model, the guard and the attestation check of

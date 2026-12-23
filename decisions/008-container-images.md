@@ -1,6 +1,6 @@
 # ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab
 
-- **Status:** Accepted (2026-12-16)
+- **Status:** Accepted (2026-12-23)
 - **Related:** [ADR-004](004-app-backend-and-identity.md), [ADR-007](007-automated-writers.md), [ADR-010](010-one-host-docker-compose.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (point 17)
 
 ## Context
@@ -19,8 +19,8 @@ are in khe-homelab's
 [operational notes](https://github.com/khelias/khe-homelab/blob/main/docs/operational-notes.md#image-pins).
 
 1. **Images are built on GitHub-hosted runners**, never on the VM. The image
-   that runs is rebuilt from the same commit, lockfiles and pinned base
-   images as the one that was scanned, not copied from it.
+   that runs is rebuilt from the same commit, lockfiles and pinned base images
+   as the one that was scanned, plus the distribution's current fixes.
 2. **Registry: GHCR, with public packages,** so neither the VM nor a fresh
    recovery VM needs registry credentials.
 3. **A moving `main` tag and a per-commit tag that never moves.** Publish
@@ -39,7 +39,7 @@ are in khe-homelab's
    never automerged and wait out a release age.
 7. **The only way past a finding that cannot be fixed yet is a dated ignore
    rule,** which fails the scan once its date has passed.
-8. **Runtime stages carry no package manager,** so the gate does not trip
+8. **Runtime stages carry no language package manager,** so the gate does not trip
    on tooling the app never runs.
 9. **The app's CI writes the pin** through an auto-merging pull request in
    `khe-homelab`, only while the registry's `main` still points at its own
@@ -61,8 +61,8 @@ are in khe-homelab's
 14. **An image is the same in every environment.** Configuration, secrets
     included, comes from the container's environment at start, so no secret
     is stored in a public image and rotating one needs no rebuild.
-15. **One workflow file per repo for now,** extracted into a public reusable
-    workflow when the second caller arrives.
+15. **One workflow file per repo until a public reusable workflow replaces
+    the copies,** which is due, since a second caller has arrived.
 16. **An app whose images depend on each other ships them as one unit:**
     built from one commit, published before any `main` tag moves, pinned in
     one commit, and refused by the attestation check if they are not.

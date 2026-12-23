@@ -1,6 +1,6 @@
 # ADR-001: Repo-per-product, not monorepo
 
-- **Status:** Accepted (2026-05-03)
+- **Status:** Accepted (2026-12-23)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (a public app deployed by its private content repo)
 
 ## Context
@@ -17,8 +17,8 @@ in the estate.
 The repos differ in ways a single repo could not hold without one of them
 giving way:
 
-- **Visibility.** `khe-trips` and `khe-meta` are private; the rest are
-  public. GitHub sets visibility per repo.
+- **Visibility.** Some repos are private, the rest public. GitHub sets
+  visibility per repo.
 - **Deploy target, CI and checks.** Each product deploys on its own path
   (static files on the homelab, container images pinned in `khe-homelab`,
   Compose stacks), runs its own CI, and has its own local check that runs
@@ -30,8 +30,8 @@ giving way:
 
 ## Decision
 
-One repo per product. A new product gets a new repo, with its own CI, deploy
-and check, and an entry in the estate's
+One repo per product. A new product gets a new repo, with its own check, its own
+CI and deploy where it has something to deploy, and an entry in the estate's
 [list of repos](https://github.com/khelias/khe-workspace/blob/main/repos/repos.yaml)
 in the workspace repo. Cross-repo concerns live in the cross-repo layer, now
 `khe-architecture` and `khe-meta` ([ADR-012](012-estate-architecture-is-public.md));
@@ -42,6 +42,9 @@ Deliberate exceptions:
 - `khe-sites` holds two sites, `khe.ee` and the `games.khe.ee` launcher, in
   one repo. They share a build and assets, and are deployed as two
   independent sites.
+- A product whose code is public and whose data is private has a repo for
+  each, as the stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md))
+  and the workshop ([ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md)) do.
 - `khe-meta` holds no product; it is the cross-repo layer.
 - The [`khe-workspace`](https://github.com/khelias/khe-workspace) repo gives an AI
   coding agent one root over all repos, with the repos cloned into it. It
@@ -56,7 +59,8 @@ Deliberate exceptions:
 ## Consequences
 
 - Shared versions and shared code have no natural place, which is what
-  [ADR-014](014-shared-ui-packages.md) and
+  [ADR-014](014-shared-ui-packages.md),
+  [ADR-053](053-the-3d-house-engine-is-published-as-an-npm-package.md) and
   [ADR-003](003-adventure-proxy-stays-adventure-only.md) settle.
 - Conventions are kept per repo: each product repo has its own `AGENTS.md`,
   CI and check, and branch rules are set per repo

@@ -13,7 +13,7 @@ it runs in.
 The estate already has a rule for each of them, in several places with
 different wordings: [ADR-004](004-app-backend-and-identity.md) point 5
 (automated sources write proposals a person accepts), the AI coding agent's
-setup (the agent prepares commits, a person pushes), each repo's Renovate
+setup ([ADR-023](023-agent-pushes-where-its-session-allows.md)), each repo's Renovate
 automerge rules, and the house automations (they only notify, with named
 exceptions). Since [ADR-008](008-container-images.md) a GitHub App
 automerges image pins into `khe-homelab`, which deploys to production with
@@ -21,8 +21,8 @@ no person in the loop.
 
 Every planned feature adds writers: scheduled maintenance agents, a trip
 assistant and imports from other services, adaptive study scheduling,
-predictive heating. A heating automation is the first writer whose mistake
-is physical.
+predictive heating. The first writer whose mistake is physical is already built:
+the one that times the heating by the price of electricity.
 
 ## Decision
 
