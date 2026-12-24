@@ -36,7 +36,9 @@ deploys; `khe-sites` builds the decisions pages from this repo at its next
 deploy. Its check fails on a new ADR, or one that comes into or goes out of
 force, until khe-sites is changed with it: its topic in
 `scripts/architecture-model.mjs`, and its question and answer in
-`src/landing/architecture/copy.js`. Until then its deploy publishes the last
+`src/landing/architecture/copy.js`. It fails too when `ESTATE.md` gains, loses or
+makes private a public repo, until a `<room>Public` in the same `copy.js` or
+`reposOffPage` in the model follows. Until then its deploy publishes the last
 commits that passed and ends red (khe-sites ADR-002). The way back from a bad automerge is to revert its
 commit on `main` and push.
 
