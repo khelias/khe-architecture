@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-12-13)
 - **Supersedes:** [ADR-052](052-the-3d-house-engine-has-a-repo-of-its-own.md)
-- **Related:** [ADR-001](001-repo-per-product.md) (one repo per product), [ADR-007](007-automated-writers.md) (the bump workflows), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-014](014-shared-ui-packages.md) (versioned packages, pinned per app), [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md) (a public part with neutral defaults)
+- **Related:** [ADR-001](001-repo-per-product.md) (one repo per product), [ADR-007](007-automated-writers.md) (the bump workflows), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-014](014-shared-ui-packages.md) (versioned packages, pinned per app), [ADR-056](056-the-workshop-publishes-its-own-rooms.md) (a public part with neutral defaults)
 
 ## Context
 
@@ -64,7 +64,7 @@ with less machinery than a copy script and a hash list.
   bump, and the Python consumers still carry a second geometry.
 - **GitHub Packages:** a token is needed to install even a public package,
   as ADR-014 found.
-- **A checkout at build time,** as ADR-043 has khe-sites build the
+- **A checkout at build time,** as khe-sites then built the
   workshop. The consumer's build would depend on a second checkout, and a
   revert in the consumer would no longer undo an engine change.
 

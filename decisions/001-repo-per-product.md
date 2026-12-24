@@ -52,7 +52,7 @@ Deliberate exceptions:
   independent sites.
 - A product whose code is public and whose data is private has a repo for
   each, as the stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md))
-  and the workshop ([ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md)) do.
+  and the workshop ([ADR-056](056-the-workshop-publishes-its-own-rooms.md)) do.
 - `khe-meta` holds no product; it is the cross-repo layer.
 - The [`khe-workspace`](https://github.com/khelias/khe-workspace) repo gives an AI
   coding agent one root over all repos, with the repos cloned into it. It

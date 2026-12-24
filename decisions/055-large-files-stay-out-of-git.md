@@ -1,7 +1,7 @@
 # ADR-055: Large files stay out of git, private ones on the homelab and public ones on releases
 
 - **Status:** Accepted (2026-12-23)
-- **Related:** [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md) (the parts and their private record), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (story audio already lives outside git), [ADR-023](023-agent-pushes-where-its-session-allows.md) (the agent's key on docker-vm)
+- **Related:** [ADR-056](056-the-workshop-publishes-its-own-rooms.md) (the parts and their private record), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (story audio already lives outside git), [ADR-023](023-agent-pushes-where-its-session-allows.md) (the agent's key on docker-vm)
 
 ## Context
 
