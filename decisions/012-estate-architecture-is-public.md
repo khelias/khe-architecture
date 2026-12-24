@@ -13,8 +13,8 @@ publication and meant to be published in full. In practice that left them
 in a repo nothing public can read.
 
 The decisions are to be published on `khe.ee/architecture`, built by the
-public `khe-sites`. Its CI runs on GitHub-hosted runners and its deploy on
-a homelab runner; neither can read a private repo without a credential. A
+public `khe-sites`. Its CI and its deploy run on GitHub-hosted runners, which
+cannot read a private repo without a credential. A
 credential that reads `khe-meta` reads the house documentation too, from
 the deploy job of a public repo. A copy of the decisions inside
 `khe-sites` would be a second text of every decision to keep in step.

@@ -14,8 +14,8 @@ the git history of the repos and GitHub's CI runs.
 
 The plans are private, in khe-meta, and the script needs every repo and
 GitHub's API. The page is built by the public
-[khe-sites](https://github.com/khelias/khe-sites), whose CI runs on
-GitHub-hosted runners and whose deploy runs on a homelab runner. Neither can
+[khe-sites](https://github.com/khelias/khe-sites), whose CI and deploy run on
+GitHub-hosted runners. They cannot
 read khe-meta without a credential that also reads the house documentation
 (the reason ADR-012 gave). A number shown on the site has to be a snapshot
 built with the site, not fetched by the visitor.
