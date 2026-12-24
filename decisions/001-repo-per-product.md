@@ -41,6 +41,13 @@ A product publishes its own pages, also when they are a path of a site another
 repo owns: a change reaches the visitor from the product's own `main`, and a
 mistake in it holds back nothing else (amended 2026-12-24).
 
+A public product with static pages has no homelab runner: its CI commits the built
+pages to a branch and a ready-made container in the homelab fetches it every two
+minutes, so neither side can start work on the other. The committing job is one
+reusable workflow in `khe-homelab`, pinned by commit and moved by hand (amended
+2026-12-25). `khe-home-assistant` needs its runner for the house's config and
+publishes its demo with it.
+
 A new repo, and each part of one, is public unless family data, a licence or a
 business keeps it private, and then only that part is private (amended
 2026-12-24).
@@ -60,6 +67,10 @@ Deliberate exceptions:
 
 ## Alternatives considered
 
+- **A homelab runner per public product.** Faster by minutes, but installed by hand
+  for each, and a stranger's pull request could reach for it.
+- **Static pages as images ([ADR-008](008-container-images.md)).** No runner, but a
+  base image to patch, a scan, a GitHub App and a pin commit for every push.
 - **One monorepo.** One visibility for private and public products, one CI
   for unrelated deploys, and public reference projects that could not be
   cloned on their own.

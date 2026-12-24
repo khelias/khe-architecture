@@ -44,11 +44,9 @@ hand.
 4. **khe-workshop builds the public room, and the server fetches it.** Its own
    push reaches khe.ee/workshop after its check, with the family header and
    footer from the shared package ([ADR-014](014-shared-ui-packages.md)). A
-   hosted runner builds the room and commits it to a branch that only CI
-   writes, and a ready-made container in the homelab looks at that branch every
-   two minutes. The private repo has no part in it, so no family data can enter
-   the public build. The next public product with static pages is published the
-   same way.
+   hosted runner builds the room and the homelab fetches it, as for every public
+   product with static pages ([ADR-001](001-repo-per-product.md)). The private
+   repo has no part in it, so no family data can enter the public build.
 5. **khe-workshop-data builds and publishes the private room** at
    `workshop.khe.ee`, behind Cloudflare Access with a home route
    ([ADR-022](022-home-route-for-access-only-apps.md)). It takes the newest
@@ -62,12 +60,6 @@ hand.
 - **One repo, or one room with a login, for both sides.** One place to look,
   but a public repo cannot hold the family's projects, and the public pages
   would then depend on what is private.
-- **A homelab runner registered to khe-workshop.** The way the older static
-  apps are deployed, but each repo needs a runner of its own, installed by hand,
-  and on a public repo a stranger's pull request could reach for it.
-- **A container image, as [ADR-008](008-container-images.md) has it.** No runner
-  either, but static files would need a base image kept patched, a scan, a
-  GitHub App and a pin commit for every push.
 - **khe-workshop-data publishes both rooms.** It already has a runner, but the
   public room would come from a build that has the family's data beside it, and
   every public change would spend the private repo's CI minutes.
