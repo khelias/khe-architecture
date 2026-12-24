@@ -1,6 +1,6 @@
 # ADR-001: Repo-per-product, not monorepo
 
-- **Status:** Accepted (2026-12-23)
+- **Status:** Accepted (2026-12-24)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (a public app deployed by its private content repo)
 
 ## Context
@@ -36,6 +36,14 @@ CI and deploy where it has something to deploy, and an entry in the estate's
 in the workspace repo. Cross-repo concerns live in the cross-repo layer, now
 `khe-architecture` and `khe-meta` ([ADR-012](012-estate-architecture-is-public.md));
 nothing is shared through a common source tree.
+
+A product publishes its own pages, also when they are a path of a site another
+repo owns: a change reaches the visitor from the product's own `main`, and a
+mistake in it holds back nothing else (amended 2026-12-24).
+
+A new repo, and each part of one, is public unless family data, a licence or a
+business keeps it private, and then only that part is private (amended
+2026-12-24).
 
 Deliberate exceptions:
 
