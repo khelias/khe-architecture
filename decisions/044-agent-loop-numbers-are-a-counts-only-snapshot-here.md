@@ -1,6 +1,6 @@
 # ADR-044: The agent loop's numbers are published from a counts-only snapshot in khe-architecture
 
-- **Status:** Accepted (2026-11-24)
+- **Status:** Accepted (2026-12-24)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md) (what this repo holds), [ADR-007](007-automated-writers.md) (the writer), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the page that shows them)
 
 ## Context
@@ -51,6 +51,11 @@ and each task's retro records its counts in the task's plan.
    amended 2026-12-24), so the live page keeps its last good numbers. This
    repo's check holds the file to the same key set in CI, and the refresh
    runs it before the push.
+6. **A count the snapshot does not hold may be written by hand, with its
+   dates beside it.** The page's closer look shows how often each skill was
+   used and how often a rule was kept before it became a check, counted once
+   from session logs that stay private. It is a count only, never presented
+   as current, and a recount changes the number and its dates together.
 
 ## Alternatives considered
 
