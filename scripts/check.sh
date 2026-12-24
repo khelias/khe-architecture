@@ -34,6 +34,15 @@ metrics() {
     shape="$shape\"pushedPlans\":$n,\"revertedPlans\":$n,\"planToPush\":\\{\"count\":$n,\"medianMinutes\":$n\\}\\}$"
     sed -n 'H;${x;s/[[:space:]]//g;p;}' "$f" | grep -qE "$shape" ||
         echo "METRICS $f: not the keys khe-workspace agent-metrics.sh --json writes, in its order, with whole counts"
+
+    # What agent-cost.py writes: since, until, months (at least one), plans, medianPlan, parts.
+    f=metrics/agent-cost.json
+    [ -f "$f" ] || { echo "MISSING $f"; return; }
+    m="\"[0-9]{4}-[0-9]{2}\":\\{\"dollars\":$n,\"changes\":$n\\}"
+    shape="^\\{\"since\":$d,\"until\":$d,\"months\":\\{$m(,$m)*\\},\"plans\":$n,\"medianPlan\":$n,"
+    shape="$shape\"parts\":\\{\"plan\":$n,\"work\":$n,\"reviews\":$n,\"simplify\":$n,\"other\":$n\\}\\}$"
+    sed -n 'H;${x;s/[[:space:]]//g;p;}' "$f" | grep -qE "$shape" ||
+        echo "METRICS $f: not the keys khe-workspace agent-cost.py writes, in its order, with whole numbers"
 }
 
 problems() {

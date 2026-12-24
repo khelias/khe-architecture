@@ -24,7 +24,9 @@ onward, so every old address keeps working.
 [`ESTATE.md`](ESTATE.md) lists every repo in the estate, what it is for and
 where it runs. [`metrics/agent-loop.json`](metrics/agent-loop.json) holds
 the counts behind [khe.ee/agents](https://khe.ee/agents/): what each check
-of the agent loop found and how its pushes went, refreshed once a week.
+of the agent loop found and how its pushes went, and
+[`metrics/agent-cost.json`](metrics/agent-cost.json) what the work would cost
+at API prices, both refreshed once a week.
 
 ## Run it
 

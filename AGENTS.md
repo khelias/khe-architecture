@@ -5,10 +5,11 @@ Workspace-wide rules (push, review, docs, estate ADRs) are in [khe-workspace
 
 The public architecture of the KHE estate: the estate-level decisions in
 `decisions/`, the estate index `ESTATE.md`, which the `khe-workspace`
-`AGENTS.md` points to, and `metrics/agent-loop.json`, the agent loop's counts
-that `khe-sites` shows on `/agents/`
+`AGENTS.md` points to, and in `metrics/` the agent loop's counts
+(`agent-loop.json`) and cost (`agent-cost.json`), which `khe-sites` shows on
+`/agents/` and `/agents/inside/`
 ([ADR-044](decisions/044-agent-loop-numbers-are-a-counts-only-snapshot-here.md)).
-Markdown, one generated JSON file and one check script; no build. Why this is
+Markdown, two generated JSON files and one check script; no build. Why this is
 a repo of its own: [ADR-012](decisions/012-estate-architecture-is-public.md).
 
 ## Command
@@ -16,8 +17,9 @@ a repo of its own: [ADR-012](decisions/012-estate-architecture-is-public.md).
 `bash scripts/check.sh` checks every ADR's format, length, links and
 forbidden patterns, every relative link in `ESTATE.md`, and that
 `metrics/agent-loop.json` has exactly the keys khe-workspace
-`scripts/agent-metrics.sh` lists beside its `--json` writer, with whole
-counts. It prints one
+`scripts/agent-metrics.sh` lists beside its `--json` writer, and
+`metrics/agent-cost.json` those of its `scripts/agent-cost.py`, with whole
+numbers. It prints one
 line per problem and exits 1 if it printed anything. CI runs it on every
 push and pull request to `main`; the workspace commit gate runs it before
 each commit.
@@ -27,9 +29,9 @@ Automated writers
 GitHub Actions minor and patch updates, digests and pins (`renovate.json`)
 once a release is three days old.
 The workspace agent's weekly refresh (khe-workspace's `agent-metrics` skill)
-pushes `metrics/agent-loop.json` to `main` with the fixed message
-"agent-loop numbers" when a count changed (`scripts/agent-metrics.sh
---json`); its review skip is the one ADR-044 point 4 names. Nothing here
+pushes both files in `metrics/` to `main` with the fixed message
+"agent-loop numbers" when a number changed (`scripts/agent-metrics.sh
+--json` and `scripts/agent-cost.py`); its review skip is the one ADR-044 point 4 names. Nothing here
 deploys; `khe-sites` builds the decisions pages from this repo at its next
 deploy. Its check fails on a new ADR, or one that comes into or goes out of
 force, until khe-sites is changed with it: its topic in

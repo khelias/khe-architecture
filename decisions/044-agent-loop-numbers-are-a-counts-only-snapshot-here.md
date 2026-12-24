@@ -56,6 +56,11 @@ and each task's retro records its counts in the task's plan.
    used and how often a rule was kept before it became a check, counted once
    from session logs that stay private. It is a count only, never presented
    as current, and a recount changes the number and its dates together.
+7. **What the work would cost is a second file, `metrics/agent-cost.json`**
+   (2026-12-24): whole dollars at API list prices, not a bill, by month with the
+   month's changes, and what the plans' cost went to. No name, account or machine
+   goes in it. [Its script](https://github.com/khelias/khe-workspace/blob/main/scripts/agent-cost.py)
+   counts the private transcripts in the same refresh; points 1, 4 and 5 hold.
 
 ## Alternatives considered
 
@@ -65,9 +70,7 @@ and each task's retro records its counts in the task's plan.
 - **The retro writes it, after every task.** As first decided. Each retro
   then waited about five minutes for the script and made a commit of its
   own, two a day on busy days, for numbers a few days fresher.
-- **The snapshot in khe-sites, through a pull request per refresh.**
-  khe-sites takes agent work only through pull requests, so each refresh
-  would be one for a file of counts.
+- **The snapshot in khe-sites.** Each refresh would be a pull request there.
 - **khe-sites reading khe-meta at build.** A private-read credential in a
   public repo's deploy, which ADR-012 ruled out.
 
