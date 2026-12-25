@@ -1,6 +1,6 @@
 {
   "since": "2026-09-01",
-  "until": "2026-12-24",
+  "until": "2026-12-26",
   "months": {
     "2026-09": {
       "dollars": 1023,
@@ -15,17 +15,17 @@
       "changes": 1049
     },
     "2026-12": {
-      "dollars": 6293,
-      "changes": 992
+      "dollars": 7076,
+      "changes": 1081
     }
   },
-  "plans": 45,
-  "medianPlan": 68,
+  "plans": 57,
+  "medianPlan": 54,
   "parts": {
-    "plan": 536,
-    "work": 1880,
-    "reviews": 888,
-    "simplify": 475,
-    "other": 303
+    "plan": 675,
+    "work": 2163,
+    "reviews": 1082,
+    "simplify": 610,
+    "other": 354
   }
 }

@@ -1,46 +1,46 @@
 {
   "since": "2026-10-22",
-  "until": "2026-12-18",
-  "plans": 178,
+  "until": "2026-12-26",
+  "plans": 246,
   "planReview": {
-    "acted": 2279,
-    "dropped": 42,
-    "notRun": 1,
+    "acted": 3067,
+    "dropped": 45,
+    "notRun": 2,
     "pending": 0
   },
   "planCheck": {
-    "acted": 518,
-    "dropped": 28,
-    "notRun": 15,
+    "acted": 849,
+    "dropped": 65,
+    "notRun": 21,
     "pending": 0
   },
   "codeReview": {
-    "acted": 1228,
-    "dropped": 535,
-    "notRun": 9,
+    "acted": 1802,
+    "dropped": 580,
+    "notRun": 11,
     "pending": 0
   },
   "securityReview": {
-    "acted": 43,
+    "acted": 54,
     "dropped": 1,
-    "notRun": 123,
+    "notRun": 180,
     "pending": 0
   },
   "operator": {
-    "acted": 35,
-    "notRun": 131,
+    "acted": 52,
+    "notRun": 181,
     "pending": 11
   },
   "push": {
-    "unchanged": 163,
-    "changed": 1,
+    "unchanged": 226,
+    "changed": 2,
     "discarded": 0,
-    "pending": 9
+    "pending": 10
   },
-  "pushedPlans": 172,
+  "pushedPlans": 235,
   "revertedPlans": 0,
   "planToPush": {
-    "count": 168,
-    "medianMinutes": 131
+    "count": 231,
+    "medianMinutes": 110
   }
 }
