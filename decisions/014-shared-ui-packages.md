@@ -79,8 +79,8 @@ kind, so it has to be placed on one side of the presentation line.
 
 - A header, toggle or footer change is a `khe-ui` release plus one reviewed
   pull request per app; an app that does not merge it stays on its pin.
-- Each app's Renovate config turns automerge off for the package, since the
-  general rules automerge patches and, from 1.0.0, minors.
+- Each app's Renovate config turns automerge off for the package (preset [`guards.json`](https://github.com/khelias/khe-workspace/blob/main/renovate-presets/guards.json)),
+  since the general rules automerge patches and, from 1.0.0, minors.
 - An agent does not port a pattern between app repos without checking the
   target's versions; the package declares its React major as a peer.
 - The pre-paint theme script is inline, so a content security policy
