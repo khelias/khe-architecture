@@ -64,8 +64,9 @@ each have a mood of their own, so the exception became the rule.
     also on a plan share and the demo's trip pages. The demo's shelf and the
     look-back shares always show the KHE header.
 16. **swipe.khe.ee is a tool:** no header, family values, the check (khe-albums ADR-002).
-17. **Nupukas, the study games,** draws all of it, with no header and light only
-    ([khe-study ADR-0009](https://github.com/khelias/khe-study/blob/main/docs/decisions/0009-nupukas-one-lit-shell.md)).
+17. **Lallipall, the study games** (Nupukas until 2026-12-26), draws all of it, with no header and light
+    only ([khe-study ADR-0009](https://github.com/khelias/khe-study/blob/main/docs/decisions/0009-nupukas-one-lit-shell.md)).
+    His face and voice stay in that app, so the rooms menu has his name with a mark without a face.
 
 ## Alternatives considered
 
