@@ -12,7 +12,7 @@ proves it fits, and a real print behind it. A part can also carry family
 detail, and once a detail reaches a public repo it has to be treated as seen
 for good.
 
-The parts' public room, Töökoda at khe.ee/workshop, was built by khe-sites
+The parts' public room, Riiul (Töökoda until 2026-12-26) at khe.ee/workshop, was built by khe-sites
 from a checkout of the parts' repo. That was right for a page of a few parts.
 Since then the room has become a product with games of its own and the largest
 part of khe.ee's build. A new part showed only when somebody also started
