@@ -23,7 +23,7 @@ banner that reads them renders without a ground there.
 
 Some public khe.ee pages are built outside `khe-sites`: the published
 stories by [`khe-stories`](https://github.com/khelias/khe-stories) and the
-trip demo and shared trips by `khe-trips`. `khe-sites` pages load the banner
+trip demo by `khe-retk` and shared trips by `khe-trips`. `khe-sites` pages load the banner
 with a content hash, so a change reaches them at once; another repo's build
 cannot see that hash without reading the other repo's build or the live site.
 
