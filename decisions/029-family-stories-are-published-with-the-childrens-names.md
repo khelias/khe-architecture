@@ -30,6 +30,8 @@ so what they may carry has to be settled before more of them are published.
    before a story is chosen. A real child's first name outside the
    family stays only when the parent choosing the story, asked about that
    name, keeps it for that story. The pets and the family's roles (mum, dad) stay.
+   One exception, the parents' choice on 2026-12-26: one published story keeps
+   one detail that could help a stranger place the family.
 4. **A published story is treated as permanent.** Taking it down removes it
    from the page, not from the public history or the edge copy, and the
    decision to publish is made on that basis.
