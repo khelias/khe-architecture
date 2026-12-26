@@ -1,6 +1,6 @@
 # ADR-029: Family stories are published with the children's names
 
-- **Status:** Accepted (2026-11-16)
+- **Status:** Accepted (2026-12-26)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (replaces point 4 for stories published from now on)
 
 ## Context
@@ -27,7 +27,9 @@ so what they may carry has to be settled before more of them are published.
 3. **Nothing else that identifies the family is published.** The checks in
    khe-bunny-tales refuse a story that still holds the parents' names;
    other real people, schools and the like are renamed or left out by hand
-   before a story is chosen. The pets and the family's roles (mum, dad) stay.
+   before a story is chosen. A real child's first name outside the
+   family stays only when the parent choosing the story, asked about that
+   name, keeps it for that story. The pets and the family's roles (mum, dad) stay.
 4. **A published story is treated as permanent.** Taking it down removes it
    from the page, not from the public history or the edge copy, and the
    decision to publish is made on that basis.
