@@ -1,6 +1,6 @@
 # ADR-056: The workshop publishes its own rooms, the public one from its public repo
 
-- **Status:** Accepted (2026-12-24)
+- **Status:** Accepted (2026-12-26)
 - **Supersedes:** [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md)
 - **Related:** [ADR-001](001-repo-per-product.md) (a product publishes its own pages), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-016](016-static-fallback-at-the-edge.md) (both the server and the edge copy serve the public room), [ADR-023](023-agent-pushes-where-its-session-allows.md) (why a public repo is better off without a homelab runner), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the room's stage is a canvas with its own look)
 
@@ -49,9 +49,10 @@ hand.
    repo has no part in it, so no family data can enter the public build.
 5. **khe-workshop-data builds and publishes the private room** at
    `workshop.khe.ee`, behind Cloudflare Access with a home route
-   ([ADR-022](022-home-route-for-access-only-apps.md)). It takes the newest
-   khe-workshop commit whose check passed, on its own push and once a night
-   when there is a new one.
+   ([ADR-022](022-home-route-for-access-only-apps.md)). It adds the family's
+   projects at home to what khe-workshop's CI made of its newest commit whose
+   check passed, on its own push and once a night when there is a new one
+   (amended 2026-12-26, [ADR-001](001-repo-per-product.md)).
 
 ## Alternatives considered
 
@@ -72,8 +73,9 @@ hand.
   the terms search passes on the whole repo.
 - Generated page data has to be committed, because G-code cannot be made in
   CI. The repo's own decisions set its size budget.
-- Neither side can start work on the other: the repo has no homelab runner, and
-  the homelab needs no credential to read it.
+- The public repo has no homelab runner, and the homelab needs no credential to
+  read it. Its room is only fetched, but the private room's build runs its
+  script at home, so a merge there reaches the homelab within a day.
 - A push shows a few minutes later than the check, and only the homelab notices
   when the fetching stops.
 - The rooms use the shared package's version that khe-workshop has, so for a

@@ -7,12 +7,9 @@
 
 The estate is the set of repos under
 [github.com/khelias](https://github.com/khelias) and the homelab that runs
-them. Each product in it started as its own project, in its own repo, long
-before there was an estate to organise: `khe-ai-adventure` in August 2025,
-`khe-study` in January 2026, then `khe-homelab`, `khe-sites` and `khe-trips`
-in April 2026. When the estate got a cross-repo layer, `khe-meta`, the first
-question to settle was why six repos, not one. The answer affects every repo
-in the estate.
+them. Each product started in a repo of its own, long before there was an estate
+to organise. When the estate got a cross-repo layer, `khe-meta`, the first
+question to settle was why six repos, not one.
 
 The repos differ in ways a single repo could not hold without one of them
 giving way:
@@ -23,8 +20,7 @@ giving way:
   (static files on the homelab, container images pinned in `khe-homelab`,
   Compose stacks), runs its own CI, and has its own local check that runs
   before every commit.
-- **History.** Each started as its own project, with its own history worth
-  keeping.
+- **History.** Each has its own, worth keeping.
 - **Reference value.** The public repos are meant to stand alone as reference
   projects: a reader should be able to clone one and see the whole of it.
 
@@ -44,9 +40,15 @@ mistake in it holds back nothing else (amended 2026-12-24).
 A public product with static pages has no homelab runner: its CI commits the built
 pages to a branch and a ready-made container in the homelab fetches it every two
 minutes, so neither side can start work on the other. The committing job is one
-reusable workflow in `khe-homelab`, pinned by commit and moved by hand (amended
-2026-12-25). `khe-home-assistant` needs its runner for the house's config and
-publishes its demo with it.
+reusable workflow in `khe-homelab`, pinned by commit and moved by hand (amended 2026-12-25).
+`khe-home-assistant` needs its runner for the house's config and publishes its demo with it.
+
+Where a public app shows private data, the public repo's CI builds the app without
+it, and the private repo's homelab runner adds the data. There only our own source
+runs, from a commit whose checks passed, with no npm or PyPI package, so no build
+puts others' code beside the family's data, and pages update when the hosted minutes
+are spent. The price: a merge to that public repo runs its script at home within a
+day. The trip atlas is an exception until it is split so too (amended 2026-12-26).
 
 A new repo, and each part of one, is public unless family data, a licence or a
 business keeps it private, and then only that part is private (amended
@@ -71,9 +73,8 @@ Deliberate exceptions:
   for each, and a stranger's pull request could reach for it.
 - **Static pages as images ([ADR-008](008-container-images.md)).** No runner, but a
   base image to patch, a scan, a GitHub App and a pin commit for every push.
-- **One monorepo.** One visibility for private and public products, one CI
-  for unrelated deploys, and public reference projects that could not be
-  cloned on their own.
+- **One monorepo.** One visibility and one CI for unrelated products, and no public
+  reference project that could be cloned on its own.
 
 ## Consequences
 
@@ -84,7 +85,6 @@ Deliberate exceptions:
 - Conventions are kept per repo: each product repo has its own `AGENTS.md`,
   CI and check, and branch rules are set per repo
   ([ADR-023](023-agent-pushes-where-its-session-allows.md)).
-- Cross-repo work costs a commit and a push per repo, which the workspace
-  makes cheaper but does not remove.
+- Cross-repo work costs a commit and a push per repo.
 - Revisit if two products start sharing enough code that keeping them apart
   costs more than visibility and standalone reference value are worth.

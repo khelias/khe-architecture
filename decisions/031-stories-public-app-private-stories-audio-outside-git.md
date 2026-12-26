@@ -1,18 +1,17 @@
 # ADR-031: Stories: public app code, private stories, audio outside git
 
-- **Status:** Accepted (2026-12-23)
+- **Status:** Accepted (2026-12-26)
 - **Supersedes:** [ADR-033](033-story-pictures-are-content.md), [ADR-036](036-the-stories-reader-is-app-code.md)
-- **Related:** [ADR-001](001-repo-per-product.md) (deviates: a public app deployed by its private content repo), [ADR-016](016-static-fallback-at-the-edge.md) (deviates from points 1-2), [ADR-029](029-family-stories-are-published-with-the-childrens-names.md) (replaces point 4 for stories published from now on), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the family build's own look), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (extends point 14), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (extends point 8 to every installed app)
+- **Related:** [ADR-001](001-repo-per-product.md) (a public app deployed by its private content repo), [ADR-016](016-static-fallback-at-the-edge.md) (deviates from points 1-2), [ADR-029](029-family-stories-are-published-with-the-childrens-names.md) (replaces point 4 for stories published from now on), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the family build's own look), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (extends point 14), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (extends point 8 to every installed app)
 
 ## Context
 
 The bedtime stories were a room of the public khe-sites, each reading
 committed there for good (ADR-029 point 4). They now get an app, Unejänku:
 a family build and a public build with the stories the parents choose,
-which resumes and plays offline. The code holds nothing private once the
-stories, their pictures and the family's voice are out of it. A text is
-small and git suits it; a reading is megabytes, git keeps every version,
-and Git LFS turns off for the whole account on a quota overrun. The edge
+which resumes and plays offline. Without the stories, their pictures and the
+family's voice the code holds nothing private. A text suits git; a reading is
+megabytes, git keeps every version, and Git LFS turns off for the whole account on a quota overrun. The edge
 copy ignores range requests, which Safari needs for audio. Publishing to
 everyone ends the GDPR household exemption, so a story must be erasable. An
 SVG served from the app's origin opens as a page there, so anything active
@@ -25,9 +24,10 @@ in it runs with that origin's rights.
    demo stories and CI on GitHub-hosted runners only. The family's stories
    stay in the private khe-bunny-tales. The audio lives outside git, on the
    homelab disk. khe-sites gives up the stories room.
-2. **The private content repo owns the deploy**, building both builds from
-   a pinned khe-stories commit. This deviates from ADR-001: the content
-   never enters the public repo or its CI.
+2. **The private content repo owns the deploy**, adding its stories at home to
+   the newest app khe-stories' CI has built without any (amended 2026-12-26,
+   [ADR-001](001-repo-per-product.md)). An app that does not take them leaves the
+   last one that did in place. The content never enters the public repo or its CI.
 3. **Audio is a content-addressed file store, not a repo**, served by the
    homelab with range requests: the family build reaches all of it, the
    public build only the published readings. It is in the offsite backup,
@@ -63,8 +63,8 @@ in it runs with that origin's rights.
     contract's allowlist, which the content repo checks first; the public
     build carries only its stories' pictures and the path's shared ones.
 14. **The reader is app code in khe-stories** with no family content: the
-    voice clips and the names are its inputs. The content repo runs it from
-    the pinned app commit, so one pin names the app and the reader.
+    voice clips and the names are its inputs. The content repo pins the
+    commit it runs it from, and that pin is the reader's alone.
 15. **A story's voice tag stays a content-repo tag**; a pin bump that
     changes the reader cuts a new one.
 
