@@ -60,7 +60,7 @@ each have a mood of their own, so the exception became the rule.
     it holds under the list of stories, not under its name; both show the footer there only.
 13. **The adventure game** has its own look below the header.
 14. **khe-makett's side business** is outside the family: no header, no check.
-15. **The trip atlas** draws all of it, header included (khe-trips ADR-015 to 017),
+15. **The trip atlas** draws all of it, header included (khe-retk ADR-015 to 017),
     also on a plan share and the demo's trip pages. The demo's shelf and the
     look-back shares always show the KHE header.
 16. **swipe.khe.ee is a tool:** no header, family values, the check (khe-albums ADR-002).

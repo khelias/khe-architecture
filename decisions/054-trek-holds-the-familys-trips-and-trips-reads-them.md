@@ -1,6 +1,6 @@
 # ADR-054: TREK holds the family's trips and trips reads them
 
-- **Status:** Accepted (2026-12-24)
+- **Status:** Accepted (2026-12-26)
 - **Supersedes:** [ADR-047](047-trips-public-code-private-data.md)
 - **Related:** [ADR-004](004-app-backend-and-identity.md) (points 1 and 8), [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md) (point 17), [ADR-022](022-home-route-for-access-only-apps.md) (point 4)
 
@@ -34,17 +34,20 @@ TREK already does.
    and the same scrub, only for a trip marked for it and never with its
    journal. It is the reader's first public path; no rebuild schedule and no
    automated writer are added for it.
-6. **The reader runs as an exception to ADR-008** (point 17 there), since the
-   trips repo is private and the reader needs private data beside it.
+6. **The reader runs as an exception to ADR-008** (point 17 there), since it
+   needs private data beside it.
 7. **The atlas builds no edit backend** (ADR-004 point 1).
-8. **The trips repo owns the deploy** of the atlas, the reader and the share
-   sites, and checks the public demo against the family's data for leaks.
+8. **The private trips repo owns the deploy** of the atlas, the reader and the
+   share sites, which it builds from the public code; the public repo publishes
+   the demo. What to look for comes only from the family's data, so the private
+   repo's search reads the public one before each commit there and each deploy.
 9. **The trips app's code becomes public, and the family's part stays
-   private.** The code and the invented demo trips go to a new public repo whose
-   history starts clean, by allowlist, since the old history holds every trip in
-   many versions; the family's part and the deploy of its pages stay in a
-   private repo. Until that split the repo is one and private (amended
-   2026-12-24).
+   private.** The code and the invented demo trips are in a public repo,
+   [khe-retk](https://github.com/khelias/khe-retk), whose history starts clean,
+   since the old history holds every trip in many versions; the family's part
+   and the deploy of its pages are in the private one (split 2026-12-26). A
+   test's trip is invented from nothing: a real one under other names still
+   shows its nights and hours.
 10. **No upcoming trip's name or dates appear in a public repo, its docs or an
     estate ADR,** since a public date says when the house is empty. A plan share
     (point 5) shows them to whoever we give its link.

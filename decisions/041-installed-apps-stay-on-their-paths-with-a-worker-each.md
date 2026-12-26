@@ -39,8 +39,8 @@ out a worker from a tree that may be an hour old.
    through to the origin, failure included, so an outage cannot install or
    roll back a worker. This extends ADR-016 point 5.
 6. Moved to [`ESTATE.md` "Adding a repo"](https://github.com/khelias/khe-architecture/blob/main/ESTATE.md#adding-a-repo).
-7. Moved to khe-trips' own decisions.
-8. Moved to khe-trips' own decisions.
+7. Moved to [khe-retk's own decisions](https://github.com/khelias/khe-retk/tree/main/docs/decisions).
+8. Moved to [khe-retk's own decisions](https://github.com/khelias/khe-retk/tree/main/docs/decisions).
 
 ## Alternatives considered
 

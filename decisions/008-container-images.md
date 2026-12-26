@@ -1,6 +1,6 @@
 # ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab
 
-- **Status:** Accepted (2026-12-23)
+- **Status:** Accepted (2026-12-26)
 - **Related:** [ADR-004](004-app-backend-and-identity.md), [ADR-007](007-automated-writers.md), [ADR-010](010-one-host-docker-compose.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (point 17)
 
 ## Context
@@ -69,9 +69,9 @@ are in khe-homelab's
 
 17. **One exception: the trips reader**
     ([ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md)). A
-    private repo's package can be neither public nor attested, so it runs on a
-    stock image pinned by digest, its one bundled file written to the VM by the
-    app's deploy. Points 1 to 5, 9 to 11 and 16 do not apply to it.
+    private repo builds it from public code beside its own data, and that repo's
+    package could be neither public nor attested, so it runs on a stock image
+    pinned by digest, its one bundled file written to the VM by the deploy. Points 1 to 5, 9 to 11 and 16 do not apply to it.
 
 ## Alternatives considered
 

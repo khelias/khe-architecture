@@ -1,6 +1,6 @@
 # ADR-001: Repo-per-product, not monorepo
 
-- **Status:** Accepted (2026-12-24)
+- **Status:** Accepted (2026-12-26)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (a public app deployed by its private content repo)
 
 ## Context
@@ -58,8 +58,8 @@ Deliberate exceptions:
   one repo. They share a build and assets, and are deployed as two
   independent sites.
 - A product whose code is public and whose data is private has a repo for
-  each, as the stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md))
-  and the workshop ([ADR-056](056-the-workshop-publishes-its-own-rooms.md)) do.
+  each: the stories ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)), the workshop
+  ([ADR-056](056-the-workshop-publishes-its-own-rooms.md)) and the trip atlas ([ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md)).
 - `khe-meta` holds no product; it is the cross-repo layer.
 - The [`khe-workspace`](https://github.com/khelias/khe-workspace) repo gives an AI
   coding agent one root over all repos, with the repos cloned into it. It
