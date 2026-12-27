@@ -29,11 +29,16 @@ the others, and one that reads an old list does finished work again.
    reasons and, once finished, its outcome. It says nothing that changes while
    the work goes on. A plan done in parts at different times has a card for
    each part. Small work has a card and no plan.
-3. **The state is one label, the assignee and the issue's own "blocked by".**
-   An issue assigned to the owner waits for them. Work with nothing to do
-   before a certain day is paused with that day on the card, and comes back to
-   whoever's turn it was when the day comes. There is no project board
-   beside the issues, since its status field would be a second state.
+3. **The state is GitHub's own issue status, the assignee and the issue's own
+   "blocked by".** In progress means an agent works on it, In review that it
+   waits for the owner's look, Todo that it is in the queue, Backlog that it
+   is paused. An issue assigned to the owner waits for them. Work with nothing
+   to do before a certain day is paused with that day on the card, and comes
+   back to whoever's turn it was when the day comes. The board is a view of
+   the repo's issues grouped by that status, so its columns are the state and
+   not a copy of it; a separate project board would have a status field of its
+   own. Labels only add to the state: the repo, and whether an agent may take
+   the card alone or at night.
    Every card has one form, so the owner finds the same thing in the same
    place on a phone and an agent gets a clear end: the next thing to do, why,
    the owner's steps, the agent's steps, when it is finished and where it
@@ -45,8 +50,10 @@ the others, and one that reads an old list does finished work again.
    an instruction says so.
 5. **Public repos keep the issues that arise there,** a stranger's report or a
    bot's dashboard. What we decide to do about one gets a card.
-6. **We revisit the labels** when GitHub's phone app shows an issue's own
-   status, which would then hold the state.
+6. **Labels held the state for the first day** (until 2026-12-28), because
+   GitHub's phone app does not show the status. A state in labels needed a
+   second copy for a board, so the status won. The status is in public preview:
+   if GitHub withdraws it, the state goes back to labels, in one tool.
 
 ## Alternatives considered
 
