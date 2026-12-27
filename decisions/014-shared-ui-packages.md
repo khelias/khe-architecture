@@ -1,6 +1,6 @@
 # ADR-014: App repos move their stacks independently and may share versioned UI packages
 
-- **Status:** Accepted (2026-12-06)
+- **Status:** Accepted (2026-12-28)
 - **Supersedes:** [ADR-002](002-independent-stacks.md), [ADR-017](017-shared-theme-toggle-and-footer.md)
 - **Related:** [ADR-001](001-repo-per-product.md), [ADR-003](003-adventure-proxy-stays-adventure-only.md), [ADR-008](008-container-images.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (the worker stays out of the shared package), [ADR-053](053-the-3d-house-engine-is-published-as-an-npm-package.md) (the 3D house engine package)
 
@@ -12,20 +12,20 @@ component rebuilt in each repo was the accepted cost until the same one was
 rebuilt everywhere. That happened with the site header: four repos built the
 same anatomy, and when `khe-sites` fixed its contrast and type defects, the
 three app copies kept them all. The footer followed, built three times and
-drifted in icons, wording and language, and the light and dark override
-lived inside one app, whose rules a second room would have copied.
+drifted, the light and dark override lived inside one app, and the
+apps each wrote the rules for the visitor's language.
 
 The coupling argument holds only if one release reaches every app at once.
 A package published with a version, pinned in each app and merged on that
 app's schedule reaches no one uninvited. What is shared is structure and
-behaviour; each app sets the colours. A stored theme choice is state of a
-kind, so it has to be placed on one side of the presentation line.
+behaviour; each app sets the colours. A stored theme or language is state of
+a kind, so it has to be placed on one side of the presentation line.
 
 ## Decision
 
 1. **Each app repo upgrades its stack on its own schedule.** Renovate, where
-   the repo has it, keeps it current; nothing waits for the others. Being on the same
-   versions is welcome and is not a goal.
+   the repo has it, keeps it current; nothing waits for the others, and being
+   on the same versions is not a goal.
 2. **A shared UI package is allowed** when it lives in its own repo, is
    published with semver, and each app pins it and merges its own bump:
    Renovate never automerges it in an app. It holds presentation only: no
@@ -54,26 +54,26 @@ kind, so it has to be placed on one side of the presentation line.
    switcher; one that does not says so in its `AGENTS.md`. The package owns
    the footer's anatomy, and the app passes its links and lines.
 8. **The footer's line that the site runs on a home server in Estonia
-   stays** under
-   [ADR-016](016-static-fallback-at-the-edge.md): the homelab serves every
-   request while it is up, and the edge copy is only a fallback.
+   stays** ([ADR-016](016-static-fallback-at-the-edge.md)): the homelab serves
+   every request while it is up, and the edge copy is only a fallback.
+9. **Which language a visitor sees is presentation too.** The package may
+   hold the rules, for the apps that use them: a link's language comes
+   before the stored choice, and that before the app's default. Only a press
+   on the switcher is stored, never a link's language, since rooms on one
+   origin share the choice. The app names the storage key and its languages.
 
 ## Alternatives considered
 
 - **Keep rebuilding per repo, or hand copies with a drift check:** every
   fix is still four hand edits, and four stacks make the copies differ in
   form, so a check compares little.
-- **GitHub Packages:** it needs a token to install even a public package,
-  in every app's CI, the deploy runner and a fresh machine.
+- **GitHub Packages:** installing even a public package needs a token.
 - **A custom element:** the header would render only after a script runs,
-  the static site would need one, and server markup would differ from the
-  hydrated one.
-- **A monorepo with the apps and the package:** ruled out by
-  [ADR-001](001-repo-per-product.md).
-- **The package ships the toggle button and each app keeps the behaviour:**
-  the rules are still copied into each app.
-- **One stored theme choice for every room:** the rooms live on several
-  origins, so a shared choice could only be partial.
+  and server markup would differ from the hydrated one.
+- **One monorepo:** ruled out by [ADR-001](001-repo-per-product.md).
+- **The package ships the buttons and each app keeps the behaviour:** the
+  rules are still copied into each app, as the language rules were.
+- **One stored theme choice for every room:** rooms live on several origins.
 
 ## Consequences
 
