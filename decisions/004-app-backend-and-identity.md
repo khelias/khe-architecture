@@ -64,10 +64,11 @@ provider waits on a RAM upgrade of the homelab host.
 8. **Points 1-7 are about backends the estate builds.** A ready-made family
    service keeps its own login (ADR-022 point 3) and database, under the
    homelab's backup, restore and monitoring rules. An attended agent may write to it
-   with a key of named scopes that cannot delete a trip; the fallback
-   ADR-007 asks for is the nightly copy and a read-back saved before each
-   batch. The first is TREK, which holds the family's trips
-   ([service choices](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md#trip-planner---trek)).
+   as a client or user of its own that cannot delete what the service keeps; the fallback
+   ADR-007 asks for is the nightly copy and a read-back saved before each batch.
+   These are [TREK](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md#trip-planner---trek), which holds the family's trips, and
+   [Paperless](https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md#document-base---paperless-ngx), the document base, with no
+   public address, where the agent reads everything, private papers included.
 
 ## Alternatives considered
 
