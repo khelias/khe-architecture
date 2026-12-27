@@ -1,6 +1,6 @@
 # ADR-037: The children's stories are made by an unattended job from a request the app sends
 
-- **Status:** Proposed (2026-11-21)
+- **Status:** Accepted (2026-12-27)
 - **Related:** [ADR-004](004-app-backend-and-identity.md) (points 2, 5 and 6 do not apply to these stories), [ADR-027](027-attended-and-unattended-agent-tiers.md) (points 4-6 are the job's boundary), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (extends point 14), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (how a child's phone may send a request)
 
 ## Context
