@@ -25,6 +25,9 @@ out a worker from a tree that may be an hour old.
 1. **The apps stay on their paths.** Each has its own manifest `id`, scope
    and `start_url` on its path, and its own cache prefix. A worker deletes
    only caches under its own prefix.
+   Lallipall left its path on 2026-12-27 for the root of lallipall.ee, so
+   that search can show it by its name; `games.khe.ee/study/sw.js` keeps
+   serving the kill-switch of point 4.
 2. **Each repo holds its own hand-written worker**, started from the one in
    [khe-stories](https://github.com/khelias/khe-stories). A worker is
    runtime code, which ADR-014 point 2 keeps out of `@khelias/ui`. Each app

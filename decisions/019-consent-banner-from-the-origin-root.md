@@ -32,7 +32,9 @@ cannot see that hash without reading the other repo's build or the live site.
 1. **`khe-sites` owns the banner** and serves it from the root of both its
    origins, khe.ee and games.khe.ee.
 2. **A page under games.khe.ee loads it from that root**, configured on its
-   script tag, and keeps no copy of its own.
+   script tag, and keeps no copy of its own. Lallipall on lallipall.ee
+   (2026-12-27) is the exception to the origins: that root serves the same
+   file out of the `khe-sites` build.
 3. **The banner carries its own family values in light and dark** and
    follows the page's theme
    ([ADR-035](035-family-shell-and-design-check-with-its-exceptions.md)
