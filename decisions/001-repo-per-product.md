@@ -1,6 +1,6 @@
 # ADR-001: Repo-per-product, not monorepo
 
-- **Status:** Accepted (2026-12-26)
+- **Status:** Accepted (2026-12-28)
 - **Related:** [ADR-012](012-estate-architecture-is-public.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (a public app deployed by its private content repo)
 
 ## Context
@@ -37,10 +37,10 @@ A product publishes its own pages, also when they are a path of a site another
 repo owns: a change reaches the visitor from the product's own `main`, and a
 mistake in it holds back nothing else (amended 2026-12-24).
 
-A public product with static pages has no homelab runner: its CI commits the built
-pages to a branch and a ready-made container in the homelab fetches it every two
-minutes, so neither side can start work on the other. The committing job is one
-reusable workflow in `khe-homelab`, pinned by commit and moved by hand (amended 2026-12-25).
+A public product with static pages has no homelab runner: its CI commits the built pages to a
+branch, which holds only the newest build, and a ready-made container in the homelab fetches it
+every two minutes, so neither side can start work on the other. The committing job is one reusable
+workflow in `khe-homelab`, pinned by commit and moved by hand (amended 2026-12-28).
 `khe-home-assistant` needs its runner for the house's config and publishes its demo with it.
 
 Where a public app shows private data, the public repo's CI builds the app without
@@ -71,8 +71,8 @@ Deliberate exceptions:
 
 - **A homelab runner per public product.** Faster by minutes, but installed by hand
   for each, and a stranger's pull request could reach for it.
-- **Static pages as images ([ADR-008](008-container-images.md)).** No runner, but a
-  base image to patch, a scan, a GitHub App and a pin commit for every push.
+- **Static pages as images ([ADR-008](008-container-images.md)), or as releases.** No runner, but a
+  base image to patch, a scan, a GitHub App and a pin commit for every push, or a fetcher of our own.
 - **One monorepo.** One visibility and one CI for unrelated products, and no public
   reference project that could be cloned on its own.
 

@@ -1,6 +1,6 @@
 # ADR-056: The workshop publishes its own rooms, the public one from its public repo
 
-- **Status:** Accepted (2026-12-26)
+- **Status:** Accepted (2026-12-28)
 - **Supersedes:** [ADR-043](043-household-parts-are-public-source-built-into-khe-sites.md)
 - **Related:** [ADR-001](001-repo-per-product.md) (a product publishes its own pages), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-016](016-static-fallback-at-the-edge.md) (both the server and the edge copy serve the public room), [ADR-023](023-agent-pushes-where-its-session-allows.md) (why a public repo is better off without a homelab runner), [ADR-035](035-family-shell-and-design-check-with-its-exceptions.md) (the room's stage is a canvas with its own look)
 
@@ -33,8 +33,9 @@ hand.
    proof, every project that is not public and the printer's job history. A
    public part carries neutral defaults, and the family's values are
    parameters applied from outside the repo. The printer's identity and config
-   stay in the private house documentation, and other slices and downloads in
-   the homelab's print store ([ADR-055](055-large-files-stay-out-of-git.md)).
+   stay in the private house documentation, and the large files, the proofs among
+   them, in the homelab's print store, named by hash in the repo's record
+   ([ADR-055](055-large-files-stay-out-of-git.md), amended 2026-12-28).
    A published part may carry 3MF projects made from its slicer projects
    ([khe-workshop ADR-001](https://github.com/khelias/khe-workshop/blob/main/docs/decisions/001-published-parts-carry-their-proof.md)).
 3. **The lists of terms and names that must not appear publicly are private
