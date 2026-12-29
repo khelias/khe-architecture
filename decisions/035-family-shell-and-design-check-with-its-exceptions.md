@@ -37,6 +37,10 @@ each have a mood of their own, so the exception became the rule.
    the menu's chevron, the page's logo and name (no name on the privacy and 404
    pages, the mark alone on the front page). The menu is the front page's boxes with
    each app's logo, and the front page itself; on a product page in its frame view only.
+   A page links its own code on GitHub, not the profile: in the header where the row has
+   room, on a phone in the menu and in the footer. The front page links the profile beside the
+   name. Unejänku and AI Seiklus do not have the header's link yet, and a page
+   with a button of its own to the same address goes without it.
 7. **The room list lives in [`khe-ui`](https://github.com/khelias/khe-ui)
    and is presentation** (ADR-014 points 2 and 6): chrome, not app state.
 8. **`@khelias/ui` carries a design check of presentation rules,**
