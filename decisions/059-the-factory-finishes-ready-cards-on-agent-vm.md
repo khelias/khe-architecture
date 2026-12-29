@@ -23,10 +23,12 @@ web page.
 
 ## Decision
 
-1. **Once a night an unattended session on agent-vm takes one card marked as an
-   agent's own and finishes it: it builds, has it reviewed, commits through the
-   workspace's gate, publishes and closes the card.** We label, review and
-   merge nothing.
+1. **At night unattended sessions on agent-vm take the cards marked as an
+   agent's own, one session a card and one after another, and finish them: each
+   builds, has it reviewed, commits through the workspace's gate, publishes and
+   closes the card.** We label, review and merge nothing. The night ends when no
+   card fits, when two sessions in a row died, or at a set number of cards or
+   cost.
 2. **What a person would see, hear or read differently waits for us,** as a pull
    request that does not merge itself, one at a time. Money, prints, deletions
    of data, secrets, workflows and major versions are not its work.
@@ -75,6 +77,8 @@ What it runs, its limits and how to switch it off are in the
 - It commits under our name, so only the card and the VM's log tell its work
   from ours.
 - It is as good as the queue: a card marked as an agent's own that is not costs
-  a night. It hands such cards back.
+  a session. It hands such cards back, and a short queue ends the night early.
+- Several changes can go live in one night, so a mistake the checks miss may have
+  others built on it by morning. Each is still a commit of its own to revert.
 - Revisit if it finishes fewer than three cards in seven nights that had one
   ready, or if it is to read text that strangers write.
