@@ -53,15 +53,15 @@ in it runs with that origin's rights.
    says.
 9. **The AI voice is disclosed** on every build (AI Act Art. 50).
 10. **A story's picture is an SVG or WebP file in the content repo**,
-    shipped through the content contract beside its text; without one the
-    app draws its fallback scene.
+    shipped beside its text; without one the app draws its fallback scene. What
+    a link to it shows in a chat is a JPEG, as messengers need (amended 2026-12-29).
 11. **How a picture is made is the content repo's concern.** The public
     repo holds its demo stories' pictures only.
 12. **The app draws a picture as an image, never inline**, so the file
     cannot reach the page's script or styles.
 13. **The build rejects an unsafe or oversized picture** against the
     contract's allowlist, checked first by the content repo; the public build
-    has only its stories' and the path's pictures, and a film's while it is public.
+    has only its stories' and the path's, and a film's, a link's too, while it is public.
 14. **The reader is app code in khe-stories** with no family content: the
     voice clips and the names are its inputs. The content repo pins the
     commit it runs it from, and that pin is the reader's alone.
