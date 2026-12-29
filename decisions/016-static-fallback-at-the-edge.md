@@ -60,7 +60,8 @@ and
   failover, but a paid add-on for a family estate.
 - **Edge-primary hosting:** the edge serves the static sites always and the
   homelab only the backends. Simpler failover, but the homelab leaves the
-  static path, and the self-hosting point of ADR-010 goes with it.
+  static path, and the self-hosting point of ADR-010 goes with it. The
+  snow globe, served from the edge alone, is an exception that ADR-010 names.
 - **Cloudflare Always Online:** free, but it serves crawled HTML snapshots
   only, without the assets the games and the SPAs need.
 - **Each app deploying its own Worker:** a token and a copy of the routing
