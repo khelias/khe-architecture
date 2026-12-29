@@ -7,11 +7,10 @@
 ## Context
 
 The pages of khe.ee read as one family, but what stood behind them read as
-generated (gradients, shadows, large radii, default colours, emoji), and a
-rule in a document is skipped by the next agent, so it needs a check. At first
-the rule covered every app's shell too, with an exception per app. By December
-2026 most apps had one, since a game, a bedtime story, a trip and a house
-each have a mood of their own, so the exception became the rule.
+generated (gradients, shadows, large radii, default colours, emoji), and the next agent
+skips a rule in a document, so it needs a check. At first the rule covered every app's
+shell too. By December 2026 most apps had an exception, since a game, a bedtime story, a
+trip and a house each have a mood of their own, so the exception became the rule.
 
 ## Decision
 
@@ -37,10 +36,9 @@ each have a mood of their own, so the exception became the rule.
    the menu's chevron, the page's logo and name (no name on the privacy and 404
    pages, the mark alone on the front page). The menu is the front page's boxes with
    each app's logo, and the front page itself; on a product page in its frame view only.
-   A page links its own code on GitHub, not the profile: in the header where the row has
-   room, on a phone in the menu and in the footer. The front page links the profile beside the
-   name. Unejänku and AI Seiklus do not have the header's link yet, and a page
-   with a button of its own to the same address goes without it.
+   A page links its own code on GitHub: in the header, on a phone in the menu, and in the footer,
+   the product view (point 11) in the footer only. The front page links the profile instead, and
+   a page with a button of its own to that address has no header link.
 7. **The room list lives in [`khe-ui`](https://github.com/khelias/khe-ui)
    and is presentation** (ADR-014 points 2 and 6): chrome, not app state.
 8. **`@khelias/ui` carries a design check of presentation rules,**
@@ -51,12 +49,11 @@ each have a mood of their own, so the exception became the rule.
    blur included; the house demo's frame around it follows point 1.
 10. **Unejänku's content** has its own look on both builds
     ([ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)), outside the check.
-11. **An app that keeps the KHE header has two views.** The header is the
-    portfolio frame, always on khe.ee pages, the games hub and the demos' front
-    pages. The app shows it for a visit from a frame page; otherwise, and always when
-    installed, the product view: its own logo, title, language switcher, a theme
-    toggle where it has one, and a khe.ee link in the footer, decided by the
-    shared package before first paint. A game may hide it during play. A demo says
+11. **An app that keeps the KHE header has two views.** The header is the portfolio frame,
+    always on khe.ee pages, the games hub and the demos' front pages. The app shows it for a
+    visit from a frame page; otherwise, and always when installed, the product view: its own
+    logo, title, language switcher, a theme toggle where it has one, and a khe.ee link in the
+    footer, decided by the shared package before first paint. A game may hide it during play. A demo says
     what is made up in two or three words under its name, and its rooms menu ends in a
     link for the family ([khe-ui ADR-006](https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md)).
 12. **Unejänku's family build** also draws its own header and footer, in its night
