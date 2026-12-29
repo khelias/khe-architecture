@@ -1,7 +1,7 @@
 # ADR-027: Attended agent sessions with Home Assistant control, unattended jobs on GitHub-hosted Actions
 
-- **Status:** Accepted (2026-12-23)
-- **Related:** [ADR-007](007-automated-writers.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a content writer under points 4-6)
+- **Status:** Accepted (2026-12-29)
+- **Related:** [ADR-007](007-automated-writers.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a content writer under points 4-6), [ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md) (point 7's builder)
 
 ## Context
 
@@ -46,7 +46,8 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    tool list, and hands its output on as an artifact; another, with no
    model, checks that output (size, secrets, personal data, mentions) and
    makes only the writes the job exists for. Workflow permissions, enforced
-   by GitHub, are the boundary; the Claude GitHub App stays uninstalled.
+   by GitHub, are the boundary; in another repo an App of our own is
+   (ADR-058). The Claude GitHub App stays uninstalled.
 5. **Inference uses our Claude subscription token,** usable only from
    `main` where the repo is public, and kept from the commands Claude runs. The Claude job's outbound
    traffic is open, so an injected run could send the token out and spend
@@ -57,9 +58,8 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    register with its envelope and fallback.
 7. **Growth path.** First a weekly digest that opens one issue and pushes
    no code, under [ADR-023](023-agent-pushes-where-its-session-allows.md).
-   Next a builder that opens a PR for an issue we label, gated by required
-   checks and our merge, which changes ADR-023. Last, auto-merge for change
-   classes measured data shows safe. The homelab changes only through a
+   Next a builder that opens a PR for a card we label, gated by required
+   checks and our merge (ADR-058). Auto-merge is not planned. The homelab changes only through a
    merged PR and its deploy; this tier never holds docker-vm or house keys.
 8. **An unattended job may run on the plan's API credits,** from its own
    API client instead of point 1's action and with a spend-capped key
@@ -87,4 +87,4 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
 - The subscription token and API keys in GitHub are revoked if the plan changes hands.
 - Sessions on our laptop run without point 3's strict sandbox; the commit gate and
   the prompts that wait for us are their limit, also when point 1's task wakes one.
-  It finishes and may push only work we gave it, so ADR-023's revisit is not reached.
+  It finishes and may push only work we gave it.

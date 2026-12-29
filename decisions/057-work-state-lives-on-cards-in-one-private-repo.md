@@ -1,7 +1,7 @@
 # ADR-057: The state of all work lives on cards in one private repo, and plans only say how
 
-- **Status:** Accepted (2026-12-27)
-- **Related:** [ADR-001](001-repo-per-product.md) (many repos, so no one repo's list shows everything), [ADR-012](012-estate-architecture-is-public.md) (the private half of the cross-repo layer), [ADR-023](023-agent-pushes-where-its-session-allows.md) (agents change the repos on their own), [ADR-027](027-attended-and-unattended-agent-tiers.md) (an agent that starts by itself takes labelled issues)
+- **Status:** Accepted (2026-12-29)
+- **Related:** [ADR-001](001-repo-per-product.md) (many repos, so no one repo's list shows everything), [ADR-012](012-estate-architecture-is-public.md) (the private half of the cross-repo layer), [ADR-023](023-agent-pushes-where-its-session-allows.md) (agents change the repos on their own), [ADR-027](027-attended-and-unattended-agent-tiers.md) (an agent that starts by itself takes labelled issues), [ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md) (that agent)
 
 ## Context
 
@@ -47,7 +47,8 @@ the others, and one that reads an old list does finished work again.
    workspace's commit gate asks GitHub
    ([commit gate](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md)),
    so the card is moved because the work cannot go on otherwise, not because
-   an instruction says so.
+   an instruction says so. The night agent (ADR-058) commits outside that gate,
+   and moves the cards it takes itself.
 5. **Public repos keep the issues that arise there,** a stranger's report or a
    bot's dashboard. What we decide to do about one gets a card.
 6. **Labels held the state for the first day** (until 2026-12-28), because
@@ -75,9 +76,9 @@ the others, and one that reads an old list does finished work again.
 - A commit of code needs GitHub. When it cannot be reached the commit passes
   and the owner is told.
 - A public pull request does not name its private card, so an agent closes the
-  card, not the merge.
+  card, not the merge; the night agent closes those of its own merged ones.
 - Agents and the owner share one account, so a card cannot show which of them
-  wrote something. Agents write only in the card's body, and a comment is the
+  wrote something; only the night agent writes under a name of its own. Agents write only in the card's body, and a comment is the
   owner's.
 - Cards that nobody touches still go stale. A daily check compares running
   cards with commits and open plans with open cards, and names what differs.

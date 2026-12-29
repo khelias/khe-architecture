@@ -1,6 +1,6 @@
 # ADR-023: The agent pushes and merges its own work where its session allows
 
-- **Status:** Accepted (2026-12-26)
+- **Status:** Accepted (2026-12-29)
 - **Supersedes:** [ADR-020](020-agent-work-through-pull-requests.md)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-014](014-shared-ui-packages.md), [ADR-027](027-attended-and-unattended-agent-tiers.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a job that commits stories with nobody in the session)
 
@@ -86,5 +86,5 @@ Under ADR-007 the agent Acts where its session may push, else Proposes.
   short of a settings change. CI's rules lag until a repo moves its scan pin.
 - The account is the single point of failure: whoever holds it can run code
   on the home network through any runner. It has two-factor authentication.
-- Revisit if a second collaborator joins, if the repos move to an
-  organisation, or if scheduled agents start to push unattended.
+- An unattended agent brings code only as a pull request ([ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md)).
+  Revisit if a second collaborator joins, or the repos move to an organisation.
