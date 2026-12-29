@@ -1,7 +1,7 @@
 # ADR-057: The state of all work lives on cards in one private repo, and plans only say how
 
 - **Status:** Accepted (2026-12-29)
-- **Related:** [ADR-001](001-repo-per-product.md) (many repos, so no one repo's list shows everything), [ADR-012](012-estate-architecture-is-public.md) (the private half of the cross-repo layer), [ADR-023](023-agent-pushes-where-its-session-allows.md) (agents change the repos on their own), [ADR-027](027-attended-and-unattended-agent-tiers.md) (an agent that starts by itself takes labelled issues), [ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md) (that agent)
+- **Related:** [ADR-001](001-repo-per-product.md) (many repos, so no one repo's list shows everything), [ADR-012](012-estate-architecture-is-public.md) (the private half of the cross-repo layer), [ADR-023](023-agent-pushes-where-its-session-allows.md) (agents change the repos on their own), [ADR-027](027-attended-and-unattended-agent-tiers.md) (an agent that starts by itself takes labelled issues), [ADR-059](059-the-factory-finishes-ready-cards-on-agent-vm.md) (that agent)
 
 ## Context
 
@@ -38,7 +38,7 @@ the others, and one that reads an old list does finished work again.
    the repo's issues grouped by that status, so its columns are the state and
    not a copy of it; a separate project board would have a status field of its
    own. Labels only add to the state: the repo, and whether an agent may take
-   the card alone or at night.
+   the card alone.
    Every card has one form, so the owner finds the same thing in the same
    place on a phone and an agent gets a clear end: the next thing to do, why,
    the owner's steps, the agent's steps, when it is finished and where it
@@ -47,8 +47,7 @@ the others, and one that reads an old list does finished work again.
    workspace's commit gate asks GitHub
    ([commit gate](https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md)),
    so the card is moved because the work cannot go on otherwise, not because
-   an instruction says so. The night agent (ADR-058) commits outside that gate,
-   and moves the cards it takes itself.
+   an instruction says so. The factory (ADR-059) works through the same gate.
 5. **Public repos keep the issues that arise there,** a stranger's report or a
    bot's dashboard. What we decide to do about one gets a card.
 6. **Labels held the state for the first day** (until 2026-12-28), because
@@ -76,9 +75,9 @@ the others, and one that reads an old list does finished work again.
 - A commit of code needs GitHub. When it cannot be reached the commit passes
   and the owner is told.
 - A public pull request does not name its private card, so an agent closes the
-  card, not the merge; the night agent closes those of its own merged ones.
+  card, not the merge.
 - Agents and the owner share one account, so a card cannot show which of them
-  wrote something; only the night agent writes under a name of its own. Agents write only in the card's body, and a comment is the
+  wrote something. Agents write only in the card's body, and a comment is the
   owner's.
 - Cards that nobody touches still go stale. A daily check compares running
   cards with commits and open plans with open cards, and names what differs.

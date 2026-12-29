@@ -86,5 +86,5 @@ Under ADR-007 the agent Acts where its session may push, else Proposes.
   short of a settings change. CI's rules lag until a repo moves its scan pin.
 - The account is the single point of failure: whoever holds it can run code
   on the home network through any runner. It has two-factor authentication.
-- An unattended agent brings code only as a pull request ([ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md)).
+- The factory pushes with nobody in the session, under limits of its own ([ADR-059](059-the-factory-finishes-ready-cards-on-agent-vm.md)).
   Revisit if a second collaborator joins, or the repos move to an organisation.

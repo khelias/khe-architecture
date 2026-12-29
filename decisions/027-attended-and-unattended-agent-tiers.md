@@ -1,7 +1,7 @@
 # ADR-027: Attended agent sessions with Home Assistant control, unattended jobs on GitHub-hosted Actions
 
 - **Status:** Accepted (2026-12-29)
-- **Related:** [ADR-007](007-automated-writers.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a content writer under points 4-6), [ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md) (point 7's builder)
+- **Related:** [ADR-007](007-automated-writers.md), [ADR-023](023-agent-pushes-where-its-session-allows.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (a content writer under points 4-6), [ADR-059](059-the-factory-finishes-ready-cards-on-agent-vm.md) (the factory, an exception to points 1, 4 and 7)
 
 ## Context
 
@@ -26,7 +26,8 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    waits for us. The unattended tier is any job that runs without us, in
    GitHub-hosted Actions with Anthropic's Claude Code action. It runs no
    model on `agent-vm` or the homelab's runner; its other steps may use the runner.
-   One exception: a scheduled task on the laptop tells sessions we started, and a
+   Two exceptions: the factory, which runs on `agent-vm` under limits of its own
+   (ADR-059), and a scheduled task on the laptop tells sessions we started, and a
    usage limit stopped, to go on. It starts none and does no work itself.
 2. **The attended tier controls Home Assistant.** Its envelope under
    [ADR-007](007-automated-writers.md): it puts its own change live unasked
@@ -46,8 +47,7 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    tool list, and hands its output on as an artifact; another, with no
    model, checks that output (size, secrets, personal data, mentions) and
    makes only the writes the job exists for. Workflow permissions, enforced
-   by GitHub, are the boundary; in another repo an App of our own is
-   (ADR-058). The Claude GitHub App stays uninstalled.
+   by GitHub, are the boundary. The Claude GitHub App stays uninstalled.
 5. **Inference uses our Claude subscription token,** usable only from
    `main` where the repo is public, and kept from the commands Claude runs. The Claude job's outbound
    traffic is open, so an injected run could send the token out and spend
@@ -58,9 +58,8 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    register with its envelope and fallback.
 7. **Growth path.** First a weekly digest that opens one issue and pushes
    no code, under [ADR-023](023-agent-pushes-where-its-session-allows.md).
-   Next a builder that opens a PR for a card we label, gated by required
-   checks and our merge (ADR-058). Auto-merge is not planned. The homelab changes only through a
-   merged PR and its deploy; this tier never holds docker-vm or house keys.
+   What builds and publishes is the factory (ADR-059). The homelab changes only
+   through a push and its deploy; this tier never holds docker-vm or house keys.
 8. **An unattended job may run on the plan's API credits,** from its own
    API client instead of point 1's action and with a spend-capped key
    instead of point 5's token; point 4 holds. The credits expire unused and
@@ -71,8 +70,8 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
 
 - **An unattended runner on `agent-vm`, a second VM or the homelab's
   runner:** sudo undoes any boundary inside the VM, a second VM fixes only
-  that, all three reach the LAN and the runner deploys to production.
-  Revisit when a job must reach the homelab.
+  that, all three reach the LAN and the runner deploys to production. The
+  factory is let in because its process has neither sudo nor the LAN.
 - **Cloud routines:** the Claude GitHub App they need writes past the gate.
 - **The attended tier without the sandbox:** in auto mode the classifier, not a
   person, approves most commands; the sandbox keeps the keys and the LAN from them.
