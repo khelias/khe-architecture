@@ -60,8 +60,8 @@ in it runs with that origin's rights.
 12. **The app draws a picture as an image, never inline**, so the file
     cannot reach the page's script or styles.
 13. **The build rejects an unsafe or oversized picture** against the
-    contract's allowlist, which the content repo checks first; the public
-    build carries only its stories' pictures and the path's shared ones.
+    contract's allowlist, checked first by the content repo; the public build
+    has only its stories' and the path's pictures, and a film's while it is public.
 14. **The reader is app code in khe-stories** with no family content: the
     voice clips and the names are its inputs. The content repo pins the
     commit it runs it from, and that pin is the reader's alone.
