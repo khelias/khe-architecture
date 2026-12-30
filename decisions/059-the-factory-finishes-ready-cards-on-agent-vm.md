@@ -1,6 +1,6 @@
 # ADR-059: The factory finishes ready cards on agent-vm and publishes them
 
-- **Status:** Accepted (2026-12-29)
+- **Status:** Accepted (2026-12-30)
 - **Supersedes:** [ADR-058](058-the-night-agent-opens-pull-requests-for-labelled-cards.md)
 - **Related:** [ADR-007](007-automated-writers.md) (its envelope and fallback), [ADR-023](023-agent-pushes-where-its-session-allows.md) (how a change reaches main), [ADR-027](027-attended-and-unattended-agent-tiers.md) (the tiers this is an exception to), [ADR-057](057-work-state-lives-on-cards-in-one-private-repo.md) (the cards it takes)
 
@@ -30,8 +30,9 @@ web page.
    card fits, when two sessions in a row died, or at a set number of cards or
    cost.
 2. **What a person would see, hear or read differently waits for us,** as a pull
-   request that does not merge itself, one at a time. Money, prints, deletions
-   of data, secrets, workflows and major versions are not its work.
+   request that does not merge itself, a few at a time and never two of the same
+   page or game. Money, prints, deletions of data, secrets, workflows and major
+   versions are not its work.
 3. **The operating system holds it, not Claude's sandbox or its prompt,** because
    the gate runs a repo's check outside that sandbox. It is a user of its own
    with its own copies of the repos: no sudo, no sight of our home folder and
