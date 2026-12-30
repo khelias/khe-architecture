@@ -1,6 +1,6 @@
 # ADR-010: One host, one Docker VM, every service a Compose stack
 
-- **Status:** Accepted (2026-11-25)
+- **Status:** Accepted (2026-12-30)
 - **Related:** [ADR-008](008-container-images.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-022](022-home-route-for-access-only-apps.md)
 
 ## Context
@@ -36,13 +36,14 @@ of them. The site's repo records the design in its own decision.
 The second is the snow globe, `kuul.khe.ee`, a public page that shows any
 building of Estonia in a snow globe. It is made to be passed from hand to
 hand, so its visitors may come thousands in a day, and they should neither
-load nor depend on the home connection. It has nothing of the family's or of
-its visitors' to keep: static files and the state's open building shapes, a
-Worker of its own that binds only those. On the home network `khe.ee` skips
+load nor depend on the home connection. It keeps nothing of the family's: static
+files, the state's open building shapes and what its short links open, locked in the
+sender's browser ([ADR-004](004-app-backend-and-identity.md) point 7), with a Worker
+of its own that binds only those. On the home network `khe.ee` skips
 Cloudflare, so the page has its own hostname, and `khe.ee/kuul` leads to it.
 Its cost is the free quota of 100,000 Worker requests a day, which it shares
 with the fallback copy: once that is spent, new houses do not open until
-midnight UTC. Undone by deleting the Worker and the redirect. Nothing else
+midnight UTC. Undone by deleting the Worker and the redirect, and every link sent with them. Nothing else
 moves to the edge.
 
 The tool choices that follow from this, such as Proxmox over other
