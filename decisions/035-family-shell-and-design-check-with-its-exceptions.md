@@ -1,6 +1,6 @@
 # ADR-035: khe.ee and the workshop share one look, an app may draw its own, and a design check watches both
 
-- **Status:** Accepted (2026-12-23)
+- **Status:** Accepted (2026-12-31)
 - **Supersedes:** [ADR-021](021-family-shell-and-design-check.md), [ADR-025](025-the-house-dashboard-keeps-its-own-look.md), [ADR-028](028-the-stories-room-keeps-its-own-look.md), [ADR-030](030-the-portfolio-frame-and-the-product-view.md), [ADR-032](032-unejanku-owns-its-header-and-footer.md)
 - **Related:** [ADR-014](014-shared-ui-packages.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md)
 
@@ -60,7 +60,7 @@ trip and a house each have a mood of their own, so the exception became the rule
     theme only. The public build keeps the family's over its sky and says what
     it holds under the list of stories, not under its name; both show the footer there only.
 13. **The adventure game** has its own look below the header.
-14. **khe-makett's side business** is outside the family: no header, no check; its snow globe, `kuul.khe.ee`, has the KHE mark alone.
+14. **khe-makett's side business** is outside the family: no header, no check. The snow globe, `kuul.khe.ee`, has no header or check either, and the KHE mark alone.
 15. **The trip atlas** draws all of it, header included (khe-retk ADR-015 to 017),
     also on a plan share and the demo's trip pages. The demo's shelf and the
     look-back shares always show the KHE header.

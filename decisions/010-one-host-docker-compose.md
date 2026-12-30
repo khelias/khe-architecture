@@ -1,6 +1,6 @@
 # ADR-010: One host, one Docker VM, every service a Compose stack
 
-- **Status:** Accepted (2026-12-30)
+- **Status:** Accepted (2026-12-31)
 - **Related:** [ADR-008](008-container-images.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-022](022-home-route-for-access-only-apps.md)
 
 ## Context
@@ -34,7 +34,7 @@ rejects edge-primary hosting for the estate's own sites; this site is not one
 of them. The site's repo records the design in its own decision.
 
 The second is the snow globe, `kuul.khe.ee`, a public page that shows any
-building of Estonia in a snow globe. It is made to be passed from hand to
+building of Estonia in a snow globe (`khe-kuul`, [ADR-060](060-what-a-house-is-lives-in-one-public-package.md)). It is made to be passed from hand to
 hand, so its visitors may come thousands in a day, and they should neither
 load nor depend on the home connection. It keeps nothing of the family's: static
 files, the state's open building shapes and what its short links open, locked in the

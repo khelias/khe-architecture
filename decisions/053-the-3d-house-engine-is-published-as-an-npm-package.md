@@ -1,6 +1,6 @@
 # ADR-053: The 3D house engine is published as an npm package
 
-- **Status:** Accepted (2026-12-13)
+- **Status:** Accepted (2026-12-31)
 - **Supersedes:** [ADR-052](052-the-3d-house-engine-has-a-repo-of-its-own.md)
 - **Related:** [ADR-001](001-repo-per-product.md) (one repo per product), [ADR-007](007-automated-writers.md) (the bump workflows), [ADR-012](012-estate-architecture-is-public.md) (the same split of public and private), [ADR-014](014-shared-ui-packages.md) (versioned packages, pinned per app), [ADR-056](056-the-workshop-publishes-its-own-rooms.md) (a public part with neutral defaults)
 
@@ -77,4 +77,4 @@ with less machinery than a copy script and a hash list.
   khe-makett's Python calls the command-line interface through Node.
 - No consumer carries a copy of the engine, so there is no copy script,
   hash list or engine bump workflow.
-- ADR-014's presentation-only rule has one named exception, this package.
+- ADR-014's presentation-only rule has a named exception, this package; ADR-060 adds another.

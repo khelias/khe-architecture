@@ -1,6 +1,6 @@
 # ADR-004: App backend and identity for the estate
 
-- **Status:** Accepted (2026-12-30)
+- **Status:** Accepted (2026-12-31)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-008](008-container-images.md), [ADR-010](010-one-host-docker-compose.md) (its edge exception, point 7), [ADR-022](022-home-route-for-access-only-apps.md), [ADR-037](037-childrens-stories-are-made-by-an-unattended-job.md) (points 2, 5 and 6 do not apply to its stories), [ADR-038](038-a-childs-device-is-paired-once-by-a-parent.md) (extends point 3: a child's paired device), [ADR-054](054-trek-holds-the-familys-trips-and-trips-reads-them.md) (points 1 and 8)
 
 ## Context
@@ -58,9 +58,9 @@ provider waits on a RAM upgrade of the homelab host.
    platform. It keeps one database, Cloudflare D1 in the EU, for the gift
    cards it sells and the withdrawals it receives, and its order files in
    private buckets there: a code must be redeemed exactly once, on a public
-   site that stays off the homelab. The snow globe, the repo's other public site, keeps
+   site that stays off the homelab. The snow globe, a Worker of its own too, keeps
    what its short links open in a D1 of its own, locked in the sender's browser. Point 6
-   applies to both, with the app repo's own restore script (the homelab's covers Postgres):
+   applies to both, each with its repo's own restore script (the homelab's covers Postgres):
    one passing run on the live database comes before the first real card or short link.
 8. **Points 1-7 are about backends the estate builds.** A ready-made family
    service keeps its own login (ADR-022 point 3) and database, under the
