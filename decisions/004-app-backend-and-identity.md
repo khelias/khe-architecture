@@ -58,8 +58,9 @@ provider waits on a RAM upgrade of the homelab host.
    platform. It keeps one database, Cloudflare D1 in the EU, for the gift
    cards it sells and the withdrawals it receives, and its order files in
    private buckets there: a code must be redeemed exactly once, on a public
-   site that stays off the homelab. The snow globe, a Worker of its own too, keeps
-   what its short links open in a D1 of its own, locked in the sender's browser. Point 6
+   site that stays off the homelab. The snow globe, a Worker of its own too, keeps in its own D1
+   what its short links open, locked in the sender's browser, and buildings made by hand, an exception
+   to point 5: only a script by hand writes those, their log is git (khe-kuul ADR-002). Point 6
    applies to both, each with its repo's own restore script (the homelab's covers Postgres):
    one passing run on the live database comes before the first real card or short link.
 8. **Points 1-7 are about backends the estate builds.** A ready-made family
