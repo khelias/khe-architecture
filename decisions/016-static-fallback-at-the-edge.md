@@ -34,7 +34,9 @@ and
    reached. The copy reproduces the served behaviour: SPA fallbacks, hard
    404s, redirects and security headers. Both routes fail open.
    `lallipall.ee`, Lallipall's own domain since 2026-12-27, has a third
-   Worker and route on the same terms.
+   Worker and route on the same terms, but for its `/assets/`, which skip
+   the Worker since 2026-12-31: a first visit loads over 500 of them, and
+   each spent the free quota that `kuul.khe.ee` shares.
 2. **`khe-homelab` owns the Worker and mirrors what the homelab serves**,
    not each app deploying a copy of its own. A scheduled job copies the
    served trees as they are and deploys them when they changed. The
