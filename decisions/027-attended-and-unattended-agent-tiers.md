@@ -26,8 +26,9 @@ the jobs' tokens in its [SECURITY.md](https://github.com/khelias/khe-homelab/blo
    waits for us. The unattended tier is any job that runs without us, in
    GitHub-hosted Actions with Anthropic's Claude Code action. It runs no
    model on `agent-vm` or the homelab's runner; its other steps may use the runner.
-   Two exceptions: the factory, which runs on `agent-vm` under limits of its own
-   (ADR-059), and a scheduled task on the laptop tells sessions we started, and a
+   Three exceptions: the factory, which runs on `agent-vm` under limits of its own
+   (ADR-059); the morning note, a session a timer on `agent-vm` opens in the phone app
+   with a list a script made, to show it and wait for us (2026-12-31); and a scheduled task on the laptop tells sessions we started, and a
    usage limit stopped, to go on. It starts none and does no work itself.
 2. **The attended tier controls Home Assistant.** Its envelope under
    [ADR-007](007-automated-writers.md): it puts its own change live unasked
