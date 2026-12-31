@@ -49,6 +49,12 @@ cannot see that hash without reading the other repo's build or the live site.
    from the khe.ee root, as a game page does under points 2 to 4, and keeps
    no copy. `khe-sites` lists each such consumer in its own docs. A build
    behind Access loads no banner and no beacon.
+6. **An app may ask a parent for its own first-party measurement**, apart
+   from the banner (2026-12-30): the banner is for the third-party analytics
+   beacon and speaks to whoever opens the page, while a child's consent is a
+   parent's to give. The app asks on its own parent's page, sends to its own
+   server and keeps the answer itself (Lallipall,
+   [khe-study ADR 0010](https://github.com/khelias/khe-study/blob/main/docs/decisions/0010-what-is-played.md)).
 
 ## Alternatives considered
 
