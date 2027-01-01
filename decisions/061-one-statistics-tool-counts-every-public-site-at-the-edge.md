@@ -1,7 +1,8 @@
 # ADR-061: One statistics tool counts every public site, at the edge
 
 - **Status:** Accepted (2027-01-01)
-- **Related:** [ADR-010](010-one-host-docker-compose.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-019](019-consent-banner-from-the-origin-root.md), [ADR-022](022-home-route-for-access-only-apps.md)
+- **Supersedes:** [ADR-019](019-consent-banner-from-the-origin-root.md)
+- **Related:** [ADR-010](010-one-host-docker-compose.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-022](022-home-route-for-access-only-apps.md)
 
 ## Context
 
@@ -55,11 +56,13 @@ either passes Cloudflare.
    send it, so it waits for consent or for a ruling that it needs none.
    Lallipall's rounds stay as they are, sent only when a parent allows it: this tool
    sees that its page was opened, never what a child played.
+7. **No page carries a third-party statistics beacon, so there is no consent
+   banner.**
 
 ## Alternatives considered
 
 - **The tool's own script, behind the consent banner:** the least code, but
-  those who decline are missing, and the banner stays.
+  those who decline are missing, and everybody is asked.
 - **Reading the web server's logs:** no code at the edge, but the sites on
   Workers have no such log.
 - **A third-party service:** nothing to run, and visitors' data leaves the estate.
@@ -77,10 +80,8 @@ either passes Cloudflare.
   route that fails open then acts as if no Worker were there; for a site that
   is itself a Worker on a custom domain it does not say so outright, and we
   have not seen it happen.
-- The consent banner ([ADR-019](019-consent-banner-from-the-origin-root.md))
-  now asks only about Cloudflare's own analytics, which measure loading speed
-  on real devices. Whether they are worth a question is decided after a week of
-  both side by side.
+- With the beacon goes the one thing it alone measured: how fast pages load on
+  real devices.
 - Home visits to `khe.ee` skip Cloudflare and are not counted. One person on
   two devices is two, and a robot that runs a whole browser is a person.
 - Revisit when the EU's exemption becomes law: the tool's own script may then

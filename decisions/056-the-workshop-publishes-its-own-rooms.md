@@ -81,5 +81,5 @@ hand.
   when the fetching stops.
 - The rooms use the shared package's version that khe-workshop has, so for a
   while the header there can differ from the one on khe.ee's other pages.
-- khe-sites still owns khe.ee's front page, the consent banner's file and the
+- khe-sites still owns khe.ee's front page and the
   picture that the room's index is shared with.
