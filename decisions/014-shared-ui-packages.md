@@ -24,8 +24,7 @@ a kind, so it has to be placed on one side of the presentation line.
 ## Decision
 
 1. **Each app repo upgrades its stack on its own schedule.** Renovate, where
-   the repo has it, keeps it current; nothing waits for the others, and being
-   on the same versions is not a goal.
+   the repo has it, keeps it current; the same versions are not a goal.
 2. **A shared UI package is allowed** when it lives in its own repo, is
    published with semver, and each app pins it and merges its own bump:
    Renovate never automerges it in an app. It holds presentation only: no
@@ -61,6 +60,10 @@ a kind, so it has to be placed on one side of the presentation line.
    before the stored choice, and that before the app's default. Only a press
    on the switcher is stored, never a link's language, since rooms on one
    origin share the choice. The app names the storage key and its languages.
+10. **The phone's "Back" closes what is open before it leaves the page,** a
+    menu, a dialog or another layer, on every public page (since 2027-01-01).
+    The package holds the rule, as an entry in the browser's history for each
+    open layer: an iPhone's swipe leaves the page even from a native dialog.
 
 ## Alternatives considered
 
@@ -70,10 +73,7 @@ a kind, so it has to be placed on one side of the presentation line.
 - **GitHub Packages:** installing even a public package needs a token.
 - **A custom element:** the header would render only after a script runs,
   and server markup would differ from the hydrated one.
-- **One monorepo:** ruled out by [ADR-001](001-repo-per-product.md).
-- **The package ships the buttons and each app keeps the behaviour:** the
-  rules are still copied into each app, as the language rules were.
-- **One stored theme choice for every room:** rooms live on several origins.
+- **The package ships only the buttons:** each app still copies the rules.
 
 ## Consequences
 
