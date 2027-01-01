@@ -32,8 +32,9 @@ much a part of old links as the link's own form.
    between them.
 5. **A new version reaches the globe only after links that earlier versions
    made have opened the same houses with it.**
-6. **A house is one description, and each thing in it says where it is known
-   from** (added 2027-01-01): measured by laser, seen on a photo, told by the
+6. **A house is one description, and a thing in it that more than one source
+   can tell of says where it is known from** (added 2027-01-01; the chimneys so
+   far, while windows and doors are guessed until the buyer changes them): measured by laser, seen on a photo, told by the
    register, or guessed. The surest source that knows is taken whole, and "has
    none" is an answer too. What the state's laser points tell of a house is
    read ahead and served beside the tiles, by the same builder and writer
