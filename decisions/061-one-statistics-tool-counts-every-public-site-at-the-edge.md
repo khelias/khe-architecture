@@ -82,8 +82,8 @@ either passes Cloudflare.
   have not seen it happen.
 - With the beacon goes the one thing it alone measured: how fast pages load on
   real devices.
-- Home visits to `khe.ee` skip Cloudflare and are not counted. One person on
-  two devices is two, and a robot that runs a whole browser is a person.
+- Visits from the house itself are not counted on any site: the numbers are for
+  strangers. One person on two devices is two, and a robot that runs a whole browser is a person.
 - Revisit when the EU's exemption becomes law: the tool's own script may then
   be the simpler way. Revisit point 5 if Estonia's authority or a court says that counting
   by the address needs consent; the routes come off in a minute.
