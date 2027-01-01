@@ -1,6 +1,6 @@
 # ADR-016: A Cloudflare Worker serves a copy of the static sites when the homelab is down
 
-- **Status:** Accepted (2026-12-23)
+- **Status:** Accepted (2027-01-01)
 - **Related:** [ADR-007](007-automated-writers.md), [ADR-010](010-one-host-docker-compose.md), [ADR-022](022-home-route-for-access-only-apps.md), [ADR-031](031-stories-public-app-private-stories-audio-outside-git.md) (the edge copy leaves out the stories audio), [ADR-041](041-installed-apps-stay-on-their-paths-with-a-worker-each.md) (no worker from the edge copy)
 
 ## Context
@@ -40,7 +40,7 @@ and
 2. **`khe-homelab` owns the Worker and mirrors what the homelab serves**,
    not each app deploying a copy of its own. A scheduled job copies the
    served trees as they are and deploys them when they changed. The
-   homelab stays primary; the edge is a fallback only.
+   homelab stays primary; the edge is a fallback, and [counts openings](061-one-statistics-tool-counts-every-public-site-at-the-edge.md).
 3. **Private builds are not copied:** the trip atlas, the stories app's
    family build and the private workshop room. A third party would become a
    second place that data rests. The copy is reachable only through the two

@@ -1,6 +1,6 @@
 # ADR-010: One host, one Docker VM, every service a Compose stack
 
-- **Status:** Accepted (2026-12-31)
+- **Status:** Accepted (2027-01-01)
 - **Related:** [ADR-008](008-container-images.md), [ADR-016](016-static-fallback-at-the-edge.md), [ADR-022](022-home-route-for-access-only-apps.md)
 
 ## Context
@@ -39,7 +39,8 @@ hand, so its visitors may come thousands in a day, and they should neither
 load nor depend on the home connection. It keeps nothing of the family's: static
 files, the state's open building shapes and what its short links open, locked in the
 sender's browser ([ADR-004](004-app-backend-and-identity.md) point 7), with a Worker
-of its own that binds only those. On the home network `khe.ee` skips
+of its own that binds only those. Its openings are counted in the homelab
+([ADR-061](061-one-statistics-tool-counts-every-public-site-at-the-edge.md)), and it opens the same when that is down. On the home network `khe.ee` skips
 Cloudflare, so the page has its own hostname, and `khe.ee/kuul` leads to it.
 Its cost is the free quota of 100,000 Worker requests a day, which it shares
 with the fallback copy: once that is spent, new houses do not open until
